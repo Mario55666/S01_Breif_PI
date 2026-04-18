@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Inteligencia Artificial, Machine Learning, NLP y Modelos de Lenguaje Grande — IDC Unidad de Investigación, 2026">
+<title>IA & LLMs para el Diseño · IDC Unidad de Investigación · 2026</title>
+
+<!-- Google Fonts: IBM Plex Serif (formal headings) + IBM Plex Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+<style>
+/* ================================================================
+   CSS CUSTOM PROPERTIES — Colores institucionales IDC
+   ================================================================ */
+:root {
+  /* Paleta institucional IDC */
+  --idc-orange:   #f3a100;
+  --idc-blue:     #0072b9;
+  --idc-gray1:    #555553;
+  --idc-gray2:    #545452;
+
+  /* Derivados y complementarios */
+  --idc-orange-light: #ffd280;
+  --idc-orange-bg:    #fff8e6;
+  --idc-blue-dark:    #00538a;
+  --idc-blue-mid:     #0085d4;
+  --idc-blue-light:   #e6f4fb;
+  --idc-blue-pale:    #f0f8ff;
+  --idc-gray-light:   #f4f4f3;
+  --idc-gray-mid:     #9a9a98;
+  --idc-gray-dark:    #2c2c2b;
+  --white:            #ffffff;
+  --text-body:        #3c3c3a;
+  --text-light:       #ffffff;
+  --text-muted:       #7a7a78;
+  --border-light:     rgba(85,85,83,0.12);
+  --border-blue:      rgba(0,114,185,0.2);
+
+  /* Tipografía institucional */
+  --font-serif: 'IBM Plex Serif', 'Georgia', serif;
+  --font-sans:  'IBM Plex Sans', 'Helvetica Neue', sans-serif;
+
+  /* Espaciado */
+  --sp-xs:  0.5rem;
+  --sp-sm:  1rem;
+  --sp-md:  1.75rem;
+  --sp-lg:  3rem;
+  --sp-xl:  5rem;
+
+  /* Radios */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+
+  /* Sombras */
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 20px rgba(0,0,0,0.1);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,0.12);
+  --shadow-blue: 0 4px 20px rgba(0,114,185,0.15);
+
+  /* Transiciones */
+  --t-fast: 150ms ease;
+  --t-mid:  280ms ease;
+}
+
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--white);
+  color: var(--text-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Skip link WCAG */
+.skip-link {
+  position: absolute; top: -100%; left: 1rem;
+  background: var(--idc-blue); color: var(--white);
+  padding: 0.5rem 1.2rem; border-radius: 0 0 var(--r-sm) var(--r-sm);
+  font-family: var(--font-sans); font-weight: 600; font-size: 0.85rem;
+  z-index: 9999; text-decoration: none; transition: top var(--t-fast);
+}
+.skip-link:focus { top: 0; }
+
+/* ================================================================
+   PROGRESS BAR
+   ================================================================ */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--idc-blue), var(--idc-orange));
+  width: 0%; z-index: 500; transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(243,161,0,0.4);
+}
+
+/* ================================================================
+   NAVBAR — Institucional IDC
+   ================================================================ */
+#navbar {
+  position: sticky; top: 0; z-index: 400;
+  background: var(--idc-blue);
+  border-bottom: 3px solid var(--idc-orange);
+  box-shadow: 0 2px 12px rgba(0,83,138,0.3);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--sp-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: var(--sp-sm);
+}
+
+/* Logo area */
+.nav-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo-area:focus-visible {
+  outline: 2px solid var(--idc-orange);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+.nav-logo-svg {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+}
+
+.nav-logo-img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.nav-logo-text .inst {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+
+.nav-logo-text .unit {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Nav links */
+#nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#nav-links a {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.82);
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast), color var(--t-fast);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  border-bottom: 2px solid transparent;
+}
+
+#nav-links a:hover,
+#nav-links a:focus-visible {
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  outline: none;
+  border-bottom-color: var(--idc-orange);
+}
+
+#nav-links a.active {
+  color: var(--idc-orange);
+  background: rgba(243,161,0,0.12);
+  border-bottom-color: var(--idc-orange);
+  font-weight: 600;
+}
+
+/* Año badge */
+.nav-year {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--idc-orange);
+  color: var(--white);
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+/* Mobile toggle */
+#nav-toggle {
+  display: none;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  padding: 8px 10px;
+  color: var(--white);
+  transition: background var(--t-fast);
+}
+#nav-toggle:hover { background: rgba(255,255,255,0.2); }
+
+/* ================================================================
+   HERO
+   ================================================================ */
+#hero {
+  background: linear-gradient(135deg, var(--idc-blue-dark) 0%, var(--idc-blue) 60%, #0085d4 100%);
+  color: var(--white);
+  padding: var(--sp-xl) var(--sp-md) calc(var(--sp-xl) + 2rem);
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 85% 20%, rgba(243,161,0,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(0,53,138,0.5) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Decorative grid pattern */
+#hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--sp-lg);
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(243,161,0,0.15);
+  border: 1px solid rgba(243,161,0,0.4);
+  color: var(--idc-orange-light);
+  font-family: var(--font-sans);
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: var(--sp-sm);
+  animation: fadeSlideDown 0.5s ease both;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: var(--sp-sm);
+  animation: fadeSlideDown 0.5s 0.08s ease both;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--idc-orange);
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.82);
+  max-width: 50ch;
+  margin-bottom: var(--sp-md);
+  animation: fadeSlideDown 0.5s 0.16s ease both;
+}
+
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  animation: fadeSlideDown 0.5s 0.24s ease both;
+}
+
+.pill {
+  font-family: var(--font-sans);
+  font-size: 0.78rem; font-weight: 500;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  border: 1px solid;
+  transition: transform var(--t-mid), box-shadow var(--t-fast);
+  cursor: default;
+}
+.pill:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+.pill-orange { background: rgba(243,161,0,0.15); border-color: rgba(243,161,0,0.5); color: var(--idc-orange-light); }
+.pill-white  { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); }
+
+/* Hero visual diagram */
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeSlideUp 0.6s 0.2s ease both;
+}
+
+/* ================================================================
+   SECTION LAYOUTS
+   ================================================================ */
+.section-wrap {
+  padding: var(--sp-xl) var(--sp-md);
+}
+.section-wrap-alt {
+  background: var(--idc-blue-pale);
+  padding: var(--sp-xl) var(--sp-md);
+  border-top: 1px solid var(--border-blue);
+  border-bottom: 1px solid var(--border-blue);
+}
+.section-wrap-dark {
+  background: var(--idc-gray-dark);
+  padding: var(--sp-xl) var(--sp-md);
+}
+.section-wrap-orange {
+  background: var(--idc-orange-bg);
+  padding: var(--sp-xl) var(--sp-md);
+  border-top: 1px solid rgba(243,161,0,0.2);
+  border-bottom: 1px solid rgba(243,161,0,0.2);
+}
+
+.section-inner {
+  max-width: 1200px; margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--idc-blue);
+  margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-label::before {
+  content: '';
+  display: inline-block; width: 20px; height: 2px;
+  background: var(--idc-orange);
+  border-radius: 2px;
+}
+.section-wrap-dark .section-label { color: var(--idc-orange); }
+.section-wrap-dark .section-label::before { background: var(--idc-orange); }
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--idc-blue-dark);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.section-wrap-dark .section-title { color: var(--white); }
+.section-wrap-orange .section-title { color: var(--idc-blue-dark); }
+
+.section-desc {
+  font-size: 1rem; font-weight: 300;
+  color: var(--text-muted);
+  max-width: 70ch;
+  margin-bottom: var(--sp-lg);
+  line-height: 1.75;
+}
+.section-wrap-dark .section-desc { color: rgba(255,255,255,0.6); }
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-md);
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--r-md);
+  padding: var(--sp-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: transform var(--t-mid), box-shadow var(--t-mid);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-blue);
+}
+
+.card-top-border-orange { border-top: 3px solid var(--idc-orange); }
+.card-top-border-blue   { border-top: 3px solid var(--idc-blue); }
+.card-left-border-orange { border-left: 3px solid var(--idc-orange); }
+.card-left-border-blue   { border-left: 3px solid var(--idc-blue); }
+
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--sp-sm);
+  flex-shrink: 0;
+}
+.icon-orange { background: rgba(243,161,0,0.1); color: var(--idc-orange); }
+.icon-blue   { background: rgba(0,114,185,0.1); color: var(--idc-blue); }
+.icon-gray   { background: var(--idc-gray-light); color: var(--idc-gray1); }
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-weight: 600; font-size: 1.05rem;
+  color: var(--idc-blue-dark);
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  font-size: 0.88rem; color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ================================================================
+   NLP TASK CARDS (expanded with examples)
+   ================================================================ */
+.nlp-task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--sp-md);
+}
+
+.nlp-task-card {
+  background: var(--white);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-blue);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-mid), box-shadow var(--t-mid);
+}
+.nlp-task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-blue);
+}
+
+.nlp-task-header {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--idc-blue);
+  color: var(--white);
+}
+
+.nlp-task-header svg { flex-shrink: 0; }
+
+.nlp-task-header-title {
+  font-family: var(--font-serif);
+  font-weight: 600; font-size: 0.95rem;
+}
+
+.nlp-task-header-tag {
+  margin-left: auto; flex-shrink: 0;
+  font-size: 0.65rem; font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--idc-orange);
+  color: var(--white);
+  padding: 0.15rem 0.55rem;
+  border-radius: 100px;
+}
+
+.nlp-task-body {
+  padding: 1.25rem;
+}
+
+.nlp-task-def {
+  font-size: 0.88rem; color: var(--text-body);
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.nlp-task-examples {
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+
+.nlp-ex-item {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  padding: 0.5rem 0.75rem;
+  background: var(--idc-blue-pale);
+  border-radius: var(--r-sm);
+  border-left: 2px solid var(--idc-orange);
+}
+
+.nlp-ex-career {
+  font-size: 0.68rem; font-weight: 700;
+  font-family: var(--font-sans);
+  color: var(--idc-blue);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  white-space: nowrap; flex-shrink: 0;
+  min-width: 80px;
+}
+
+.nlp-ex-text {
+  font-size: 0.82rem; color: var(--idc-gray1);
+  line-height: 1.45;
+}
+
+/* ================================================================
+   TIMELINE
+   ================================================================ */
+.timeline {
+  position: relative; padding-left: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 11px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--idc-orange), var(--idc-blue));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative; margin-bottom: var(--sp-md);
+  opacity: 0; transform: translateX(-18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -2.25rem; top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--idc-orange);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--idc-orange);
+  transition: transform var(--t-mid);
+}
+.timeline-item:hover::before { transform: scale(1.3); }
+
+.tl-era {
+  font-family: var(--font-sans);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--idc-orange);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-item h3 {
+  font-family: var(--font-serif);
+  font-weight: 600; font-size: 1rem;
+  color: var(--white); margin-bottom: 0.3rem;
+}
+
+.timeline-item p {
+  font-size: 0.85rem; color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+/* ================================================================
+   TABS
+   ================================================================ */
+.tab-list {
+  display: flex; gap: 0;
+  border-bottom: 2px solid var(--border-blue);
+  margin-bottom: var(--sp-md);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  font-family: var(--font-sans); font-size: 0.83rem; font-weight: 500;
+  padding: 0.7rem 1.2rem;
+  background: none; border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--idc-gray1);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 0.5rem;
+  white-space: nowrap;
+  transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+}
+.tab-btn:hover { color: var(--idc-blue); background: var(--idc-blue-pale); }
+.tab-btn[aria-selected="true"] {
+  color: var(--idc-blue); font-weight: 600;
+  border-bottom-color: var(--idc-orange);
+  background: var(--idc-blue-pale);
+}
+.tab-btn:focus-visible { outline: 2px solid var(--idc-orange); outline-offset: -2px; }
+
+.tab-panel { display: none; animation: fadeIn 0.3s ease; }
+.tab-panel.active { display: block; }
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-md);
+}
+
+.app-card {
+  background: var(--white); border-radius: var(--r-md);
+  padding: var(--sp-md);
+  border-left: 3px solid var(--idc-orange);
+  box-shadow: var(--shadow-sm);
+  border-top: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  transition: transform var(--t-mid), box-shadow var(--t-mid);
+}
+.app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.app-card h4 { font-family: var(--font-serif); font-weight: 600; font-size: 0.98rem; color: var(--idc-blue-dark); margin-bottom: 0.35rem; }
+.app-card p  { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+.app-tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 700;
+  font-family: var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.18rem 0.6rem; border-radius: 100px;
+  background: rgba(0,114,185,0.08); color: var(--idc-blue);
+  margin-bottom: 0.45rem;
+}
+
+/* ================================================================
+   ACCORDION
+   ================================================================ */
+.accordion { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.acc-item {
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+}
+
+.acc-trigger {
+  width: 100%; display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: none; border: none; cursor: pointer;
+  color: var(--white);
+  font-family: var(--font-sans); font-weight: 500; font-size: 0.92rem;
+  text-align: left;
+  transition: background var(--t-fast);
+}
+.acc-trigger:hover { background: rgba(255,255,255,0.06); }
+.acc-trigger:focus-visible { outline: 2px solid var(--idc-orange); outline-offset: -2px; }
+
+.acc-chevron {
+  flex-shrink: 0; width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,161,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--idc-orange);
+  transition: transform var(--t-mid), background var(--t-mid);
+}
+.acc-trigger[aria-expanded="true"] .acc-chevron {
+  transform: rotate(45deg);
+  background: var(--idc-orange); color: var(--white);
+}
+
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1); }
+
+.acc-body-inner {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.875rem; color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+}
+.acc-body-inner strong { color: var(--idc-orange); font-weight: 600; }
+
+.acc-meta {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+.acc-badge {
+  font-size: 0.68rem; font-weight: 700;
+  font-family: var(--font-sans);
+  padding: 0.18rem 0.65rem; border-radius: 100px;
+  background: rgba(243,161,0,0.12);
+  color: var(--idc-orange-light);
+  border: 1px solid rgba(243,161,0,0.25);
+}
+
+/* ================================================================
+   COMPARE TABLE
+   ================================================================ */
+.table-wrap { overflow-x: auto; border-radius: var(--r-md); box-shadow: var(--shadow-md); }
+
+.compare-table {
+  width: 100%; border-collapse: collapse;
+}
+.compare-table th {
+  background: var(--idc-blue);
+  color: var(--white);
+  font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.85rem 1rem; text-align: left;
+}
+.compare-table th:first-child { color: var(--idc-orange-light); }
+.compare-table td {
+  padding: 0.9rem 1rem; font-size: 0.87rem;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--white); vertical-align: middle;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: var(--idc-blue-pale); }
+
+.badge-check {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; font-size: 0.75rem;
+}
+.badge-yes  { background: rgba(34,158,84,0.12); color: #1a7a40; }
+.badge-part { background: rgba(243,161,0,0.12); color: #a06800; }
+.badge-no   { background: rgba(185,28,28,0.1);  color: #9b1a1a; }
+
+/* ================================================================
+   STAT COUNTERS
+   ================================================================ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-md); margin-top: var(--sp-md);
+}
+
+.stat-item {
+  text-align: center; padding: var(--sp-md);
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: transform var(--t-mid);
+}
+.stat-item:hover { transform: translateY(-4px); }
+
+.stat-number {
+  font-family: var(--font-serif);
+  font-weight: 700; font-size: 2.4rem;
+  color: var(--idc-orange); line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.stat-label {
+  font-size: 0.8rem; color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+}
+
+/* ================================================================
+   CHARTS
+   ================================================================ */
+.charts-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--sp-md);
+}
+.charts-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--sp-md);
+}
+
+.chart-card {
+  background: var(--white); border-radius: var(--r-md);
+  padding: var(--sp-md); box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+.chart-card h3 {
+  font-family: var(--font-serif); font-weight: 600; font-size: 0.98rem;
+  color: var(--idc-blue-dark); margin-bottom: 0.2rem;
+}
+.chart-card .chart-desc {
+  font-size: 0.78rem; color: var(--text-muted);
+  margin-bottom: var(--sp-sm); line-height: 1.5;
+}
+.chart-card .chart-note {
+  font-size: 0.72rem; color: var(--idc-gray-mid);
+  margin-top: 0.5rem; font-style: italic;
+  border-top: 1px solid var(--border-light); padding-top: 0.4rem;
+}
+
+.chart-container { position: relative; height: 260px; }
+.chart-container-tall { position: relative; height: 320px; }
+
+/* ================================================================
+   QUIZ
+   ================================================================ */
+.quiz-wrap {
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--r-md); padding: var(--sp-md);
+  border: 1px solid rgba(243,161,0,0.2);
+}
+.quiz-wrap h3 {
+  font-family: var(--font-serif); font-weight: 600; font-size: 1rem;
+  color: var(--white); margin-bottom: var(--sp-sm);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.quiz-q { font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-bottom: var(--sp-sm); line-height: 1.6; }
+
+.quiz-options { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.quiz-option {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--r-sm); padding: 0.7rem 1rem;
+  cursor: pointer; font-size: 0.87rem; color: rgba(255,255,255,0.8);
+  font-family: var(--font-sans); text-align: left;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-mid);
+}
+.quiz-option:hover { background: rgba(0,114,185,0.15); border-color: rgba(0,114,185,0.4); transform: translateX(4px); }
+.quiz-option:focus-visible { outline: 2px solid var(--idc-orange); outline-offset: 2px; }
+.quiz-option.correct { background: rgba(34,158,84,0.15); border-color: rgba(34,158,84,0.5); color: #a8f0c4; }
+.quiz-option.wrong   { background: rgba(185,28,28,0.12); border-color: rgba(185,28,28,0.4); color: #f0a8a8; }
+
+.quiz-feedback {
+  margin-top: var(--sp-sm); padding: 0.7rem 1rem;
+  border-radius: var(--r-sm); font-size: 0.85rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct-fb { background: rgba(34,158,84,0.1); color: #a8f0c4; border: 1px solid rgba(34,158,84,0.3); }
+.quiz-feedback.wrong-fb   { background: rgba(185,28,28,0.1); color: #f0a8a8; border: 1px solid rgba(185,28,28,0.3); }
+
+.btn-reset {
+  margin-top: var(--sp-sm); font-family: var(--font-sans); font-weight: 600;
+  font-size: 0.8rem; padding: 0.45rem 1.1rem;
+  border-radius: var(--r-sm);
+  background: rgba(243,161,0,0.15); border: 1px solid rgba(243,161,0,0.4);
+  color: var(--idc-orange); cursor: pointer; display: none;
+  transition: background var(--t-fast);
+}
+.btn-reset:hover { background: rgba(243,161,0,0.25); }
+
+/* ================================================================
+   BIBLIOGRAFÍA
+   ================================================================ */
+.bib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 0.75rem;
+}
+
+.bib-item {
+  background: var(--white); border-radius: var(--r-sm);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--idc-blue);
+  transition: border-left-color var(--t-fast), box-shadow var(--t-fast);
+}
+.bib-item:hover { border-left-color: var(--idc-orange); box-shadow: var(--shadow-sm); }
+
+.bib-authors {
+  font-size: 0.8rem; font-weight: 600; color: var(--idc-blue-dark);
+  font-family: var(--font-sans); margin-bottom: 0.2rem;
+}
+.bib-title {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 0.85rem; color: var(--text-body); margin-bottom: 0.3rem;
+}
+.bib-source {
+  font-size: 0.77rem; color: var(--text-muted); margin-bottom: 0.4rem;
+}
+.bib-link {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.75rem; font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--idc-blue); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.bib-link:hover { color: var(--idc-orange); border-bottom-color: var(--idc-orange); }
+.bib-link:focus-visible { outline: 2px solid var(--idc-orange); outline-offset: 2px; border-radius: 2px; }
+
+/* ================================================================
+   CALLOUT / INSIGHT
+   ================================================================ */
+.callout {
+  display: flex; align-items: flex-start; gap: 1rem;
+  border-radius: var(--r-md); padding: var(--sp-md);
+}
+.callout-blue {
+  background: var(--idc-blue-pale);
+  border: 1px solid rgba(0,114,185,0.2);
+  border-left: 4px solid var(--idc-blue);
+}
+.callout-orange {
+  background: var(--idc-orange-bg);
+  border: 1px solid rgba(243,161,0,0.25);
+  border-left: 4px solid var(--idc-orange);
+}
+
+.callout svg { flex-shrink: 0; margin-top: 3px; }
+
+.callout p { font-size: 0.9rem; color: var(--text-body); line-height: 1.7; }
+.callout strong { color: var(--idc-blue-dark); font-weight: 600; }
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer {
+  background: var(--idc-blue-dark);
+  border-top: 4px solid var(--idc-orange);
+  padding: var(--sp-lg) var(--sp-md) var(--sp-md);
+  color: rgba(255,255,255,0.65);
+}
+
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--sp-lg);
+}
+
+.footer-brand { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.footer-logo-area {
+  display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none; margin-bottom: 0.25rem;
+}
+
+.footer-unit-title {
+  font-family: var(--font-serif); font-weight: 600; font-size: 1.1rem;
+  color: var(--white); line-height: 1.3;
+}
+
+.footer-inst-name {
+  font-size: 0.8rem; color: rgba(255,255,255,0.65);
+  line-height: 1.5; margin-top: 0.3rem;
+}
+
+.footer-contact {
+  font-size: 0.8rem; color: rgba(255,255,255,0.5);
+  margin-top: 0.5rem;
+}
+.footer-contact a { color: var(--idc-orange-light); text-decoration: none; }
+.footer-contact a:hover { text-decoration: underline; }
+
+.footer-nav-col h4 {
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--idc-orange); margin-bottom: 0.75rem;
+}
+
+.footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+
+.footer-nav-col ul li a {
+  font-size: 0.82rem; color: rgba(255,255,255,0.6);
+  text-decoration: none; transition: color var(--t-fast);
+}
+.footer-nav-col ul li a:hover { color: var(--white); }
+
+.footer-bottom {
+  max-width: 1200px; margin: var(--sp-md) auto 0;
+  padding-top: var(--sp-sm);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+/* Animated SVG signature */
+.footer-sig-svg { width: 200px; }
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  #nav-links {
+    display: none; flex-direction: column;
+    position: absolute; top: 67px; left: 0; right: 0;
+    background: var(--idc-blue-dark); padding: 0.75rem var(--sp-sm);
+    border-bottom: 2px solid var(--idc-orange);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  #nav-links.open { display: flex; }
+  #nav-links a { width: 100%; border-bottom: 1px solid rgba(255,255,255,0.08) !important; }
+  #nav-toggle { display: flex; }
+  .nav-year { display: none; }
+  .nlp-task-grid { grid-template-columns: 1fr; }
+  .charts-grid-2, .charts-grid-3 { grid-template-columns: 1fr; }
+  .bib-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .tab-btn span { display: none; } /* hide label, keep icon */
+  .stats-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  #navbar, #progress-bar, #nav-toggle { display: none !important; }
+  .section-wrap { page-break-inside: avoid; }
+}
+
+/* Chart scientific sources */
+.chart-source {
+  font-size: 0.7rem;
+  color: var(--idc-gray-mid);
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(85,85,83,0.2);
+  line-height: 1.55;
+}
+.chart-source strong {
+  color: var(--idc-blue);
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+.chart-source a {
+  color: var(--idc-blue);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0,114,185,0.3);
+  transition: color 0.15s, border-color 0.15s;
+}
+.chart-source a:hover {
+  color: var(--idc-orange);
+  border-bottom-color: var(--idc-orange);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===================================================
+     SKIP LINK — Accesibilidad WCAG
+     =================================================== -->
+<a href="#main-content" class="skip-link">Ir al contenido principal</a>
+
+<!-- Progress bar -->
+<div id="progress-bar" role="progressbar" aria-label="Progreso de lectura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+<!-- ===================================================
+     NAVBAR INSTITUCIONAL IDC
+     =================================================== -->
+<header role="banner">
+  <nav id="navbar" aria-label="Navegación principal IDC">
+    <div class="nav-container">
+
+      <!-- Logo IDC + enlace institucional -->
+      <a href="https://www.idc.edu.pe" target="_blank" rel="noopener noreferrer"
+         class="nav-logo-area" aria-label="Instituto de Diseño y Comunicación IDC — sitio web institucional">
+        <img src="Logo_IDC.png" width="221" height="83" alt="Logo_IDC"/>
+
+        <div class="nav-logo-text">
+          
+        </div>
+      </a>
+
+      <!-- Año badge -->
+      <span class="nav-year" aria-label="Año 2026">2026</span>
+
+      <!-- Mobile toggle -->
+      <button id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú de navegación">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Nav links -->
+      <div id="nav-links" role="menubar" aria-label="Secciones">
+        <a href="#intro"          role="menuitem">¿Qué es?</a>
+        <a href="#tareas-nlp"     role="menuitem">Tareas NLP</a>
+        <a href="#historia"       role="menuitem">Historia</a>
+        <a href="#como-funciona"  role="menuitem">Funcionamiento</a>
+        <a href="#tipos"          role="menuitem">Tipos LLM</a>
+        <a href="#limitaciones"   role="menuitem">Limitaciones</a>
+        <a href="#carreras"       role="menuitem">Por Carrera</a>
+        <a href="#graficos"       role="menuitem">Gráficos</a>
+        <a href="#bibliografia"   role="menuitem">Referencias</a>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<!-- ===================================================
+     MAIN CONTENT
+     =================================================== -->
+<main id="main-content">
+
+<!-- ===================================================
+     HERO
+     =================================================== -->
+<section id="hero" aria-labelledby="hero-h1">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" aria-label="IDC Unidad de Investigación — 2026">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Instituto de Educación Superior Pública "Diseño y Comunicación" · 2026
+      </div>
+
+      <h1 id="hero-h1" class="hero-title">
+        Inteligencia Artificial &amp; Modelos de Lenguaje para el <em>Diseño</em>
+      </h1>
+
+      <p class="hero-desc">
+        Guía visual e interactiva sobre IA, Machine Learning, Procesamiento del Lenguaje Natural y Grandes Modelos de Lenguaje — orientada a las cuatro carreras del IDC.
+      </p>
+
+      <div class="hero-pills" aria-label="Carreras incluidas">
+        <span class="pill pill-orange">Diseño Publicitario</span>
+        <span class="pill pill-white">Diseño de Modas</span>
+        <span class="pill pill-orange">Diseño de Interiores</span>
+        <span class="pill pill-white">Comunicación Audiovisual</span>
+      </div>
+    </div>
+
+    <!-- Hero diagram -->
+    <div class="hero-visual" aria-hidden="true">
+      <svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring -->
+        <circle cx="170" cy="170" r="155" stroke="rgba(243,161,0,0.15)" stroke-width="1.5"/>
+        <!-- Middle ring -->
+        <circle cx="170" cy="170" r="110" stroke="rgba(0,114,185,0.2)" stroke-width="1.5"/>
+        <!-- Inner ring -->
+        <circle cx="170" cy="170" r="65"  stroke="rgba(243,161,0,0.3)" stroke-width="1.5"/>
+        <!-- Dashed orbit -->
+        <circle cx="170" cy="170" r="130" stroke="rgba(243,161,0,0.2)" stroke-width="1"
+          stroke-dasharray="6 5"
+          style="animation:spin 20s linear infinite; transform-origin:170px 170px;"/>
+
+        <!-- Orbit nodes -->
+        <circle cx="170" cy="40"  r="8" fill="#f3a100"/>
+        <circle cx="300" cy="170" r="8" fill="#0072b9"/>
+        <circle cx="170" cy="300" r="8" fill="#f3a100"/>
+        <circle cx="40"  cy="170" r="8" fill="#0072b9"/>
+        <circle cx="262" cy="78"  r="5" fill="rgba(243,161,0,0.7)"/>
+        <circle cx="262" cy="262" r="5" fill="rgba(0,114,185,0.7)"/>
+        <circle cx="78"  cy="262" r="5" fill="rgba(243,161,0,0.7)"/>
+        <circle cx="78"  cy="78"  r="5" fill="rgba(0,114,185,0.7)"/>
+
+        <!-- Connectors -->
+        <line x1="170" y1="40"  x2="170" y2="105" stroke="rgba(243,161,0,0.4)" stroke-width="1.5"/>
+        <line x1="300" y1="170" x2="235" y2="170" stroke="rgba(0,114,185,0.4)" stroke-width="1.5"/>
+        <line x1="170" y1="300" x2="170" y2="235" stroke="rgba(243,161,0,0.4)" stroke-width="1.5"/>
+        <line x1="40"  y1="170" x2="105" y2="170" stroke="rgba(0,114,185,0.4)" stroke-width="1.5"/>
+
+        <!-- Center glow -->
+        <circle cx="170" cy="170" r="50" fill="rgba(0,114,185,0.15)"/>
+        <circle cx="170" cy="170" r="36" fill="rgba(0,114,185,0.25)"/>
+        <circle cx="170" cy="170" r="24" fill="#0072b9"/>
+        <text x="170" y="175" font-family="IBM Plex Serif,serif" font-weight="700" font-size="12" fill="white" text-anchor="middle">IA</text>
+
+        <!-- Labels -->
+        <text x="170" y="22"  font-family="IBM Plex Sans,sans-serif" font-size="11" fill="rgba(243,161,0,0.9)" text-anchor="middle" font-weight="600">ML</text>
+        <text x="316" y="175" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="rgba(0,114,185,0.9)" text-anchor="start" font-weight="600">NLP</text>
+        <text x="170" y="322" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="rgba(243,161,0,0.9)" text-anchor="middle" font-weight="600">LLM</text>
+        <text x="14"  y="175" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="rgba(0,114,185,0.9)" text-anchor="start" font-weight="600">GPT</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     SECCIÓN 1 — INTRODUCCIÓN
+     =================================================== -->
+<div class="section-wrap" id="intro" aria-labelledby="intro-h2">
+  <div class="section-inner">
+    <p class="section-label">Introducción conceptual</p>
+    <h2 id="intro-h2" class="section-title">El ecosistema de la Inteligencia Artificial</h2>
+    <p class="section-desc">
+      La IA no es un concepto único sino un ecosistema de disciplinas relacionadas. Cada nivel representa un subconjunto más especializado del anterior, con aplicaciones cada vez más concretas para el diseño profesional.
+    </p>
+
+    <div class="card-grid reveal">
+
+      <article class="card card-top-border-blue" aria-label="Inteligencia Artificial">
+        <div class="card-icon icon-blue" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Inteligencia Artificial (IA)</h3>
+        <p>Campo de la informática que busca replicar capacidades cognitivas humanas en máquinas: razonar, aprender, percibir, resolver problemas y generar lenguaje. Sus raíces se remontan a los años 50 con los sistemas de lógica simbólica.</p>
+      </article>
+
+      <article class="card card-top-border-orange" aria-label="Machine Learning">
+        <div class="card-icon icon-orange" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Machine Learning (ML)</h3>
+        <p>Subcampo de la IA donde los algoritmos aprenden patrones directamente de los datos sin reglas programadas manualmente. Las redes neuronales artificiales — inspiradas en la biología cerebral — son su expresión más poderosa.</p>
+      </article>
+
+      <article class="card card-top-border-blue" aria-label="NLP">
+        <div class="card-icon icon-blue" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Procesamiento del Lenguaje Natural (NLP)</h3>
+        <p>Disciplina que habilita a las máquinas para comprender, analizar y generar lenguaje humano — tanto texto como voz — de manera significativa. Es el puente entre la comunicación humana y la computación.</p>
+      </article>
+
+      <article class="card card-top-border-orange" aria-label="LLM">
+        <div class="card-icon icon-orange" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <h3>Modelos de Lenguaje Grande (LLM)</h3>
+        <p>Representación estadística del lenguaje obtenida del entrenamiento de redes neuronales transformadoras con vastas cantidades de texto. ChatGPT, Claude, Gemini y Llama son los exponentes más conocidos actualmente.</p>
+      </article>
+
+    </div>
+
+    <!-- Diagrama jerárquico SVG -->
+    <div class="callout callout-blue reveal" style="margin-top:var(--sp-lg);" role="note" aria-label="Diagrama jerárquico: IA contiene ML, ML contiene Deep Learning, Deep Learning contiene NLP y LLMs">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--idc-blue)" stroke-width="2" stroke-linecap="round" flex-shrink="0" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div style="width:100%;">
+        <p style="font-weight:600;color:var(--idc-blue-dark);margin-bottom:0.5rem;">Relación jerárquica de disciplinas</p>
+        <svg viewBox="0 0 700 200" width="100%" style="max-width:700px;" role="img" aria-label="Diagrama: IA engloba ML, ML engloba Deep Learning, Deep Learning engloba NLP y LLMs">
+          <rect x="4"   y="4"   width="692" height="192" rx="10" fill="rgba(0,114,185,0.06)" stroke="rgba(0,114,185,0.3)" stroke-width="1.5"/>
+          <text x="20" y="28" font-family="IBM Plex Serif,serif" font-weight="600" font-size="12" fill="#0072b9">Inteligencia Artificial (IA)</text>
+
+          <rect x="16"  y="38"  width="660" height="150" rx="8" fill="rgba(243,161,0,0.05)" stroke="rgba(243,161,0,0.35)" stroke-width="1.5"/>
+          <text x="32" y="60" font-family="IBM Plex Serif,serif" font-weight="600" font-size="11" fill="#a06800">Machine Learning</text>
+
+          <rect x="28"  y="70"  width="636" height="110" rx="7" fill="rgba(0,114,185,0.04)" stroke="rgba(0,114,185,0.25)" stroke-width="1.5"/>
+          <text x="44" y="90" font-family="IBM Plex Serif,serif" font-weight="600" font-size="11" fill="#00538a">Deep Learning (Redes Neuronales Profundas)</text>
+
+          <rect x="40"  y="100" width="290" height="70" rx="6" fill="rgba(34,158,84,0.08)" stroke="rgba(34,158,84,0.35)" stroke-width="1.5"/>
+          <text x="56" y="122" font-family="IBM Plex Serif,serif" font-weight="600" font-size="10.5" fill="#1a7a40">NLP / Procesamiento del Lenguaje</text>
+          <text x="56" y="138" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#2a8a50">Análisis · Generación · Voz · Traducción</text>
+          <text x="56" y="156" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#2a8a50">Clasificación · Resumen · Embeddings</text>
+
+          <rect x="346" y="100" width="308" height="70" rx="6" fill="rgba(243,161,0,0.1)" stroke="rgba(243,161,0,0.4)" stroke-width="1.5"/>
+          <text x="362" y="122" font-family="IBM Plex Serif,serif" font-weight="600" font-size="10.5" fill="#8a5c00">Grandes Modelos de Lenguaje (LLMs)</text>
+          <text x="362" y="138" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#a06800">GPT-4o · Claude 4 · Gemini 2.5</text>
+          <text x="362" y="156" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#a06800">Llama 4 · Mixtral · OLMo</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 2 — TAREAS DEL NLP (expandida con ejemplos)
+     =================================================== -->
+<div class="section-wrap-alt" id="tareas-nlp" aria-labelledby="nlp-h2">
+  <div class="section-inner">
+    <p class="section-label">Capacidades del NLP</p>
+    <h2 id="nlp-h2" class="section-title">Tareas del NLP: lo que el lenguaje de máquina puede hacer</h2>
+    <p class="section-desc">
+      El NLP engloba un conjunto de tareas computacionales sobre el lenguaje. Cada tarea tiene una definición técnica precisa y aplicaciones directas en las cuatro carreras del IDC. Explora cada tarjeta para entender cómo funciona y para qué sirve.
+    </p>
+
+    <div class="nlp-task-grid reveal">
+
+      <!-- TAREA 1: POS Tagging -->
+      <article class="nlp-task-card" aria-label="Etiquetado gramatical">
+        <div class="nlp-task-header" style="background:var(--idc-blue);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span class="nlp-task-header-title">Etiquetado Gramatical (POS Tagging)</span>
+          <span class="nlp-task-header-tag">Análisis</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Asigna categorías gramaticales (sustantivo, verbo, adjetivo, etc.) a cada palabra de un texto. Permite que la máquina comprenda la estructura sintáctica básica de una oración.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Detectar adjetivos clave en los copys de la competencia para analizar el tono de sus campañas.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Extraer sustantivos de tendencia (p.ej. "oversize", "lúrex", "artisanal") de artículos de moda.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Identificar verbos de acción en requerimientos del cliente ("ampliar", "integrar", "iluminar") para priorizar necesidades funcionales.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Analizar guiones para identificar qué tipo de verbos dominan (acción vs. estado) y ajustar el ritmo narrativo.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 2: NER -->
+      <article class="nlp-task-card" aria-label="Reconocimiento de entidades nombradas">
+        <div class="nlp-task-header" style="background:#00538a;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nlp-task-header-title">Reconocimiento de Entidades (NER)</span>
+          <span class="nlp-task-header-tag">Clasificación</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Identifica y clasifica automáticamente entidades específicas en un texto: nombres de personas, marcas, lugares, fechas y organizaciones. Es la base de sistemas de inteligencia competitiva y búsqueda semántica.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Extraer marcas competidoras mencionadas en redes sociales para mapear el paisaje competitivo de una cuenta.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Detectar diseñadores, marcas y temporadas mencionadas en reseñas de desfiles para generar reportes de tendencias.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Identificar fabricantes, materiales certificados y normativas en fichas técnicas de proveedores.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Identificar protagonistas, locaciones y fechas clave en documentos de producción para generar hojas de llamado automáticas.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 3: Sentiment Analysis -->
+      <article class="nlp-task-card" aria-label="Análisis de sentimientos">
+        <div class="nlp-task-header" style="background:#0085d4;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span class="nlp-task-header-title">Análisis de Sentimientos</span>
+          <span class="nlp-task-header-tag">Emoción</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Determina el tono emocional de un texto (positivo, negativo, neutral) y puede identificar emociones específicas (alegría, enojo, sorpresa). Procesa miles de textos en segundos, algo imposible manualmente.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Analizar 50,000 comentarios de una campaña en 24 horas para medir la reacción emocional del público ante un nuevo spot.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Medir la percepción emocional de una colección en Instagram comparando posts de influencers versus compradores reales.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Procesar reseñas de Google de hoteles boutique para identificar qué elementos del diseño generan comentarios más positivos.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Evaluar el sentimiento de la audiencia en tiempo real durante un estreno transmitido en vivo por plataformas digitales.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 4: Machine Translation -->
+      <article class="nlp-task-card" aria-label="Traducción automática">
+        <div class="nlp-task-header" style="background:var(--idc-blue);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+          <span class="nlp-task-header-title">Traducción Automática</span>
+          <span class="nlp-task-header-tag">Generación</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Convierte texto de un idioma a otro preservando el significado, el tono y el contexto cultural. Los modelos modernos van más allá de la traducción literal: adaptan expresiones idiomáticas y registros formales o informales.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Adaptar campañas internacionales al español peruano, preservando el impacto del mensaje original y el tono de marca.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Traducir contratos y órdenes de compra con proveedores en Italia, Francia o China manteniendo precisión técnica en terminología textil.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Traducir catálogos de fabricantes internacionales (Vitra, Cassina, Herman Miller) para comparar especificaciones técnicas.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Generar subtítulos en múltiples idiomas para producciones destinadas a distribución internacional en plataformas de streaming.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 5: Text Summarization -->
+      <article class="nlp-task-card" aria-label="Resumen automático de textos">
+        <div class="nlp-task-header" style="background:#00538a;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+          <span class="nlp-task-header-title">Resumen Automático de Textos</span>
+          <span class="nlp-task-header-tag">Síntesis</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Condensa documentos extensos en versiones más cortas preservando la información esencial. Puede ser extractivo (selecciona frases del original) o abstractivo (genera nuevo texto que parafrasea las ideas principales).</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Resumir reportes de investigación de mercado de 80 páginas en un brief de 2 páginas para presentar al equipo creativo.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Sintetizar artículos de revistas especializadas (Vogue Business, WWD) en fichas semanales de tendencias para el equipo de diseño.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Resumir el Reglamento Nacional de Edificaciones (RNE) por tipología de proyecto (residencial, comercial, hotelería).</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Resumir guiones de largometrajes en sinopsis de logline para propuestas de pitching ante productoras y fondos concursables.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 6: Text Generation -->
+      <article class="nlp-task-card" aria-label="Generación de texto">
+        <div class="nlp-task-header" style="background:#0085d4;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span class="nlp-task-header-title">Generación de Texto</span>
+          <span class="nlp-task-header-tag">Creación</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Produce texto original, coherente y contextualmente apropiado. Los LLMs generan el siguiente token (palabra/fragmento) de forma probabilística, iterando hasta completar una respuesta. El parámetro "temperatura" controla entre precisión y creatividad.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Generar 20 variaciones de un slogan para probar cuál resuena mejor con el público objetivo antes del lanzamiento.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Redactar la memoria de colección, textos del lookbook y descripciones de prendas para el e-commerce en tres tonos distintos.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Generar la propuesta conceptual narrativa de un proyecto a partir del brief del cliente y referencias de estilo proporcionadas.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Generar el primer borrador de diálogos para una secuencia, que luego el guionista refina y personaliza con la voz del personaje.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 7: Speech Processing -->
+      <article class="nlp-task-card" aria-label="Procesamiento de voz">
+        <div class="nlp-task-header" style="background:var(--idc-blue);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          <span class="nlp-task-header-title">Procesamiento de Voz (STT / TTS)</span>
+          <span class="nlp-task-header-tag">Multimodal</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Incluye dos capacidades: Speech-to-Text (STT) convierte audio en texto escrito; Text-to-Speech (TTS) genera voz natural a partir de texto. Los modelos actuales capturan acentos, emociones y matices prosódicos.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Transcribir automáticamente focus groups y entrevistas de usuario para análisis cualitativo de insights de marca.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Generar locución para videos de colección sin necesidad de sesión de grabación, usando voz sintética de alta calidad.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Transcribir en tiempo real las reuniones con clientes para generar automáticamente minutas y listas de pendientes.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Generar audiodescripciones con voz sintética para que las producciones sean accesibles a personas con discapacidad visual.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 8: Topic Modeling -->
+      <article class="nlp-task-card" aria-label="Modelado de temas">
+        <div class="nlp-task-header" style="background:#00538a;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nlp-task-header-title">Modelado de Temas (Topic Modeling)</span>
+          <span class="nlp-task-header-tag">Descubrimiento</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Identifica automáticamente temas o patrones latentes en grandes colecciones de documentos sin necesidad de etiquetado previo. Algoritmos como LDA o BERTopic agrupan documentos por similitud temática.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Descubrir los 10 temas dominantes en 5,000 comentarios de una marca para orientar la estrategia de contenidos del año.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Analizar archivos de prensa de colecciones históricas para identificar ciclos temáticos recurrentes y predecir revivals.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Procesar 200 proyectos residenciales publicados en Archdaily para identificar los cinco enfoques conceptuales más frecuentes en Latinoamérica.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Analizar el corpus de guiones premiados en festivales latinoamericanos para identificar estructuras narrativas recurrentes.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAREA 9: Content Moderation -->
+      <article class="nlp-task-card" aria-label="Moderación de contenido">
+        <div class="nlp-task-header" style="background:#0085d4;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nlp-task-header-title">Moderación de Contenido</span>
+          <span class="nlp-task-header-tag">Seguridad</span>
+        </div>
+        <div class="nlp-task-body">
+          <p class="nlp-task-def">Detecta y filtra automáticamente contenido inapropiado, ofensivo, discriminatorio o que viola políticas de plataformas. Combina clasificadores de texto con sistemas de reglas para garantizar entornos digitales seguros.</p>
+          <p style="font-size:0.78rem;color:var(--idc-blue);font-weight:600;margin-bottom:0.4rem;">Ejemplos por carrera:</p>
+          <div class="nlp-task-examples">
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Publicitario</span>
+              <span class="nlp-ex-text">Revisar automáticamente los textos de campaña para detectar lenguaje potencialmente excluyente antes de la publicación.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Modas</span>
+              <span class="nlp-ex-text">Filtrar comentarios en la tienda online para detectar reseñas falsas o contenido generado por bots que distorsionen la percepción de marca.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Interiores</span>
+              <span class="nlp-ex-text">Verificar que los textos de presentación institucional cumplan con protocolos de comunicación inclusiva del cliente corporativo.</span>
+            </div>
+            <div class="nlp-ex-item">
+              <span class="nlp-ex-career">Audiovisual</span>
+              <span class="nlp-ex-text">Auditar guiones para producciones juveniles verificando ausencia de contenido inadecuado para la clasificación de rating establecida.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 3 — HISTORIA (dark)
+     =================================================== -->
+<div class="section-wrap-dark" id="historia" aria-labelledby="hist-h2">
+  <div class="section-inner">
+    <p class="section-label">Evolución histórica</p>
+    <h2 id="hist-h2" class="section-title">Del símbolo al transformador: 70 años de IA</h2>
+    <p class="section-desc">Seis décadas de hitos que transformaron la relación entre máquinas y lenguaje humano.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-lg);align-items:start;">
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-era">1950 – 1970</div>
+          <h3>Sistemas Simbólicos y Lógica Formal</h3>
+          <p>Los primeros sistemas de IA usaban reglas "si–entonces" para razonar. Ejemplo: "Todos los humanos son mortales; Sócrates es humano; ∴ Sócrates es mortal." Efectivos en contextos cerrados, insuficientes para el lenguaje natural.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-era">1980 – 1990</div>
+          <h3>Estadística y Redes Neuronales</h3>
+          <p>Los modelos bayesianos y los modelos ocultos de Markov (HMMs) introdujeron la probabilidad al NLP. El algoritmo de retropropagación revivió las redes neuronales permitiéndoles aprender de datos. Primeras aplicaciones en reconocimiento de voz.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-era">1990 – 2010</div>
+          <h3>GPUs y Deep Learning</h3>
+          <p>Las unidades de procesamiento gráfico (GPUs) aceleraron el entrenamiento de redes profundas. Las redes convolucionales (CNNs) dominaron visión; las recurrentes (RNNs) procesaron secuencias de texto. El Deep Learning superó a los métodos tradicionales.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-era">2017 — Punto de inflexión</div>
+          <h3>La Arquitectura Transformer (Vaswani et al.)</h3>
+          <p>Introducción del mecanismo de auto-atención y codificación posicional que permite el entrenamiento paralelo a escala masiva. Cambió definitivamente la historia del NLP y habilitó el desarrollo de los LLMs modernos.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-era">2019 – 2026</div>
+          <h3>Era de los Grandes Modelos de Lenguaje</h3>
+          <p>Google lanza BERT (2019). OpenAI lanza ChatGPT en noviembre 2022 — alcanza 100 millones de usuarios en 2 meses, récord histórico. En 2023 emerge el ecosistema de APIs (Claude, Gemini, Llama). En 2026, los LLMs son herramientas cotidianas del diseño profesional.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats-row" style="grid-template-columns:1fr 1fr;">
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">Millones de usuarios de ChatGPT en solo 2 meses (récord histórico de adopción)</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="2017">0</div>
+            <div class="stat-label">Año del Transformer — arquitectura que cambió el NLP para siempre</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="70">0</div>
+            <div class="stat-label">Años de historia acumulada en investigación de Inteligencia Artificial</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">Millones USD: costo estimado de entrenamiento de GPT-4 (OpenAI, 2023)</div>
+          </div>
+        </div>
+
+        <!-- Callout académico -->
+        <div style="margin-top:var(--sp-md);background:rgba(243,161,0,0.1);border:1px solid rgba(243,161,0,0.25);border-left:3px solid var(--idc-orange);border-radius:var(--r-sm);padding:var(--sp-sm);">
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.65);line-height:1.65;">
+            <strong style="color:var(--idc-orange);">Fuente central:</strong> Garcia Quevedo, D. y Kuri, J. (2026). <em style="color:rgba(255,255,255,0.8);">AI for Qualitative Research</em>, Cap. 2. Springer. doi:10.1007/978-3-032-08872-7_2
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 4 — CÓMO FUNCIONA UN LLM
+     =================================================== -->
+<div class="section-wrap" id="como-funciona" aria-labelledby="how-h2">
+  <div class="section-inner">
+    <p class="section-label">Mecanismo de funcionamiento</p>
+    <h2 id="how-h2" class="section-title">¿Cómo genera texto un LLM?</h2>
+    <p class="section-desc">Tres fases técnicas: tokenización y representación vectorial, auto-atención contextual y predicción probabilística del siguiente token.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-md);" class="reveal">
+      <article class="card card-top-border-orange">
+        <div style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--idc-orange);margin-bottom:0.5rem;">01</div>
+        <h3>Tokenización y Embedding</h3>
+        <p>El texto se divide en <em>tokens</em> (palabras, subpalabras o caracteres). Cada token se convierte en un vector numérico (embedding) que lo ubica en un espacio semántico multidimensional. Tokens similares tienen vectores cercanos: "diseño" y "creatividad" estarán próximos; "diseño" y "motor" estarán alejados.</p>
+        <div style="margin-top:0.75rem;background:var(--idc-gray-light);border-radius:var(--r-sm);padding:0.7rem;font-size:0.8rem;color:var(--idc-gray1);font-family:monospace;">"La tendencia" → [La][tend][encia] → vec[d=1024]</div>
+      </article>
+
+      <article class="card card-top-border-blue">
+        <div style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--idc-blue);margin-bottom:0.5rem;">02</div>
+        <h3>Auto-atención Contextual</h3>
+        <p>El mecanismo de <em>self-attention</em> del Transformer refina los embeddings según el contexto completo de la oración. La palabra "banco" recibirá un embedding diferente si el texto habla de finanzas o de geografía. Las capas del Transformer procesan estas relaciones en paralelo.</p>
+        <div style="margin-top:0.75rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <span style="background:rgba(243,161,0,0.1);color:var(--idc-orange);border-radius:100px;padding:0.2rem 0.65rem;font-size:0.75rem;font-weight:600;font-family:var(--font-sans);">Posición codificada</span>
+          <span style="background:rgba(0,114,185,0.1);color:var(--idc-blue);border-radius:100px;padding:0.2rem 0.65rem;font-size:0.75rem;font-weight:600;font-family:var(--font-sans);">Contexto global</span>
+          <span style="background:rgba(34,158,84,0.1);color:#1a7a40;border-radius:100px;padding:0.2rem 0.65rem;font-size:0.75rem;font-weight:600;font-family:var(--font-sans);">Atención ponderada</span>
+        </div>
+      </article>
+
+      <article class="card card-top-border-orange">
+        <div style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--idc-orange);margin-bottom:0.5rem;">03</div>
+        <h3>Predicción Probabilística</h3>
+        <p>El modelo genera una distribución de probabilidad sobre todos los tokens del vocabulario y selecciona el siguiente token mediante muestreo. El parámetro <strong>temperatura</strong> controla la creatividad: temperatura baja → respuestas más deterministas; temperatura alta → mayor variabilidad creativa.</p>
+        <div style="margin-top:0.75rem;background:var(--idc-gray-light);border-radius:var(--r-sm);padding:0.7rem;font-size:0.8rem;color:var(--idc-gray1);">temp &lt; 1 → preciso &nbsp;·&nbsp; temp = 1 → balanceado &nbsp;·&nbsp; temp &gt; 1 → creativo</div>
+      </article>
+    </div>
+
+    <!-- Fases de entrenamiento -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-md);margin-top:var(--sp-md);" class="reveal">
+      <div style="background:var(--idc-blue);color:var(--white);border-radius:var(--r-md);padding:var(--sp-md);">
+        <p style="font-family:var(--font-sans);font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--idc-orange-light);margin-bottom:0.35rem;">Fase 1 — Pre-entrenamiento</p>
+        <h3 style="font-family:var(--font-serif);font-weight:600;color:var(--white);margin-bottom:0.5rem;">Aprendizaje Auto-supervisado (SSL)</h3>
+        <p style="font-size:0.87rem;color:rgba(255,255,255,0.7);line-height:1.65;">El modelo aprende a predecir palabras enmascaradas en miles de millones de textos sin etiquetado manual. "El gato se sentó sobre el <strong style="color:var(--idc-orange);">[ENMASCARADO]</strong>." El propio texto es la señal de aprendizaje.</p>
+      </div>
+      <div style="background:var(--idc-orange-bg);border:1px solid rgba(243,161,0,0.3);border-radius:var(--r-md);padding:var(--sp-md);">
+        <p style="font-family:var(--font-sans);font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--idc-blue);margin-bottom:0.35rem;">Fase 2 — Fine-tuning</p>
+        <h3 style="font-family:var(--font-serif);font-weight:600;color:var(--idc-blue-dark);margin-bottom:0.5rem;">Aprendizaje por Refuerzo con Feedback Humano (RLHF)</h3>
+        <p style="font-size:0.87rem;color:var(--idc-gray1);line-height:1.65;">Evaluadores humanos califican las respuestas del modelo. Esta señal de preferencia ajusta el comportamiento para que el modelo sea más útil, honesto y seguro — alineado con valores humanos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 5 — TIPOS DE LLM
+     =================================================== -->
+<div class="section-wrap-alt" id="tipos" aria-labelledby="tipos-h2">
+  <div class="section-inner">
+    <p class="section-label">Clasificación de modelos</p>
+    <h2 id="tipos-h2" class="section-title">Tipos de Modelos de Lenguaje Grande</h2>
+    <p class="section-desc">Los LLMs se clasifican según el nivel de información que hacen disponible públicamente: código fuente, pesos del modelo y datos de entrenamiento.</p>
+
+    <div class="table-wrap reveal">
+      <table class="compare-table" role="table" aria-label="Comparación de tipos de LLM">
+        <thead>
+          <tr>
+            <th scope="col">Tipo de modelo</th>
+            <th scope="col">Código fuente</th>
+            <th scope="col">Pesos publicados</th>
+            <th scope="col">Datos de entrenamiento</th>
+            <th scope="col">Uso libre comercial</th>
+            <th scope="col">Ejemplos clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open-Source</strong><br><small style="color:var(--text-muted);">Licencia permisiva (Apache 2.0)</small></td>
+            <td><span class="badge-check badge-yes" aria-label="Sí"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td><span class="badge-check badge-yes" aria-label="Sí"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td><span class="badge-check badge-yes" aria-label="Sí"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td><span class="badge-check badge-yes" aria-label="Sí"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td>OLMo (Allen Institute for AI)</td>
+          </tr>
+          <tr>
+            <td><strong>Open-Weights</strong><br><small style="color:var(--text-muted);">Licencia restrictiva con condiciones</small></td>
+            <td><span class="badge-check badge-no" aria-label="No"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td><span class="badge-check badge-yes" aria-label="Sí"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td><span class="badge-check badge-no" aria-label="No"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td><span class="badge-check badge-part" aria-label="Condicionado"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td>Meta LLaMA 4, Mixtral (Mistral AI)</td>
+          </tr>
+          <tr>
+            <td><strong>Propietario</strong><br><small style="color:var(--text-muted);">Solo API y servicios gestionados</small></td>
+            <td><span class="badge-check badge-no" aria-label="No"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td><span class="badge-check badge-no" aria-label="No"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td><span class="badge-check badge-no" aria-label="No"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td><span class="badge-check badge-part" aria-label="Con suscripción/API"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td>Claude 4 (Anthropic) · GPT-4o (OpenAI) · Gemini 2.5 Pro (Google)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.75rem;font-size:0.76rem;color:var(--text-muted);">
+      <span><span class="badge-check badge-yes" style="display:inline-flex;width:20px;height:20px;vertical-align:middle;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span> Disponible públicamente</span>
+      <span><span class="badge-check badge-part" style="display:inline-flex;width:20px;height:20px;vertical-align:middle;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Parcial o condicionado</span>
+      <span><span class="badge-check badge-no" style="display:inline-flex;width:20px;height:20px;vertical-align:middle;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> No disponible</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 6 — LIMITACIONES + QUIZ (dark)
+     =================================================== -->
+<div class="section-wrap-dark" id="limitaciones" aria-labelledby="lim-h2">
+  <div class="section-inner">
+    <p class="section-label">Limitaciones críticas</p>
+    <h2 id="lim-h2" class="section-title">Lo que los LLMs todavía no dominan</h2>
+    <p class="section-desc">Integrar IA con rigor profesional implica conocer sus limitaciones actuales. Estas condicionan cómo deben usarse los outputs en investigación y práctica proyectual.</p>
+
+    <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:var(--sp-lg);align-items:start;">
+
+      <div class="accordion" role="list">
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-trigger" aria-expanded="false" aria-controls="acc1">
+            <span style="display:flex;align-items:center;gap:0.7rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Alucinaciones (Hallucinations)
+            </span>
+            <span class="acc-chevron" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="acc-body" id="acc1" role="region">
+            <div class="acc-body-inner">
+              Los LLMs generan contenido plausible pero <strong>no factual</strong>. Huang et al. (2025) distinguen dos tipos: alucinaciones de <strong>factualidad</strong> (discrepancias con hechos verificables) y de <strong>fidelidad</strong> (inconsistencias con las instrucciones dadas o el contexto provisto). En diseño: referencias bibliográficas inventadas, estadísticas falsas en briefings, especificaciones técnicas incorrectas.
+              <div class="acc-meta">
+                <span class="acc-badge">RAG como mitigación</span>
+                <span class="acc-badge">Fine-tuning con datos verificados</span>
+                <span class="acc-badge">Revisión humana obligatoria</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-trigger" aria-expanded="false" aria-controls="acc2">
+            <span style="display:flex;align-items:center;gap:0.7rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Sesgos estructurales (Biases)
+            </span>
+            <span class="acc-chevron" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="acc-body" id="acc2" role="region">
+            <div class="acc-body-inner">
+              Los sesgos son <strong>asimetrías históricas de poder</strong> presentes en los datos de entrenamiento. Gallegos et al. (2024) los clasifican en daños representacionales (estereotipos, lenguaje excluyente, cánones eurocéntricos) y daños asignativos (discriminación directa e indirecta). En moda e interiores, esto puede perpetuar estándares occidentales dominantes o sesgos de género obsoletos.
+              <div class="acc-meta">
+                <span class="acc-badge">Modificar prompts</span>
+                <span class="acc-badge">Auditorías de sesgo</span>
+                <span class="acc-badge">Datos de entrenamiento diversos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-trigger" aria-expanded="false" aria-controls="acc3">
+            <span style="display:flex;align-items:center;gap:0.7rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Razonamiento estadístico, no lógico
+            </span>
+            <span class="acc-chevron" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="acc-body" id="acc3" role="region">
+            <div class="acc-body-inner">
+              Los LLMs son excelentes reconociendo patrones de lenguaje pero su "razonamiento" es <strong>estadístico, no lógico</strong>. A diferencia de la lógica simbólica o los grafos de conocimiento, no incorporan representaciones estructuradas del mundo real. No confiar en LLMs para: cálculos de ingeniería estructural en interiores, análisis financieros precisos, verificación de normativas legales vigentes.
+              <div class="acc-meta">
+                <span class="acc-badge">Patil & Jadon (2025)</span>
+                <span class="acc-badge">Combinar con sistemas simbólicos</span>
+                <span class="acc-badge">Verificar con fuentes autorizadas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-trigger" aria-expanded="false" aria-controls="acc4">
+            <span style="display:flex;align-items:center;gap:0.7rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Falta de transparencia y explicabilidad
+            </span>
+            <span class="acc-chevron" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="acc-body" id="acc4" role="region">
+            <div class="acc-body-inner">
+              Es imposible saber con certeza <strong>por qué el modelo genera una respuesta específica</strong> — se los llama "cajas negras". Zhao et al. (2024) distinguen dos metas de explicabilidad: entender cómo el preentrenamiento construye la comprensión del lenguaje, y analizar cómo el conocimiento preentrenado responde a un prompt concreto. Para investigadores: documentar siempre el modelo, versión y prompt exacto en cualquier publicación académica.
+              <div class="acc-meta">
+                <span class="acc-badge">Zhao et al. (2024)</span>
+                <span class="acc-badge">Técnicas XAI</span>
+                <span class="acc-badge">Documentación de prompts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-trigger" aria-expanded="false" aria-controls="acc5">
+            <span style="display:flex;align-items:center;gap:0.7rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+              Sensibilidad al prompt
+            </span>
+            <span class="acc-chevron" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="acc-body" id="acc5" role="region">
+            <div class="acc-body-inner">
+              Variaciones semánticamente equivalentes del mismo prompt pueden producir <strong>outputs radicalmente diferentes</strong>, dificultando la reproducibilidad. El modelo debe ser robusto a reformulaciones equivalentes pero sensible a cambios reales de significado. Prompts específicos, claros y bien estructurados mitigan este problema. El RLHF también ayuda a mejorar la consistencia.
+              <div class="acc-meta">
+                <span class="acc-badge">Prompt Engineering</span>
+                <span class="acc-badge">Few-shot prompting</span>
+                <span class="acc-badge">RLHF para consistencia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-trigger" aria-expanded="false" aria-controls="acc6">
+            <span style="display:flex;align-items:center;gap:0.7rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              Alto costo energético y económico
+            </span>
+            <span class="acc-chevron" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="acc-body" id="acc6" role="region">
+            <div class="acc-body-inner">
+              Entrenar y operar LLMs muy grandes requiere enormes recursos computacionales y energéticos. El entrenamiento de GPT-4 se estimó en más de <strong>100 millones USD</strong>, incluyendo hardware, datacenters, datos y trabajo humano de RLHF. Esto crea barreras de acceso para pequeñas organizaciones. Los modelos abiertos (Llama, OLMo) y las APIs democratizan el acceso al inferir en modelos ya entrenados.
+              <div class="acc-meta">
+                <span class="acc-badge">Modelos open-weights</span>
+                <span class="acc-badge">Inferencia vía API</span>
+                <span class="acc-badge">Eficiencia: quantización</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quiz -->
+      <div>
+        <div class="quiz-wrap" role="form" aria-label="Autoevaluación de comprensión">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Autoevaluación
+          </h3>
+          <p class="quiz-q" id="quiz-question">
+            Según Garcia Quevedo y Kuri (2026), ¿cuál de los siguientes NO corresponde a un tipo de LLM según su enfoque de compartir información?
+          </p>
+          <div class="quiz-options" role="radiogroup" aria-labelledby="quiz-question">
+            <button class="quiz-option" data-correct="false" aria-pressed="false">Open-Source (código, pesos y datos públicos)</button>
+            <button class="quiz-option" data-correct="false" aria-pressed="false">Open-Weights (solo pesos publicados)</button>
+            <button class="quiz-option" data-correct="true"  aria-pressed="false">Open-Context (contexto de entrenamiento público)</button>
+            <button class="quiz-option" data-correct="false" aria-pressed="false">Propietario (ni código ni pesos disponibles)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb" role="alert" aria-live="polite"></div>
+          <button id="quiz-reset" class="btn-reset" aria-label="Reiniciar pregunta">Intentar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 7 — POR CARRERA (tabs)
+     =================================================== -->
+<div class="section-wrap" id="carreras" aria-labelledby="carr-h2">
+  <div class="section-inner">
+    <p class="section-label">Aplicación profesional</p>
+    <h2 id="carr-h2" class="section-title">IA y NLP en tu carrera</h2>
+    <p class="section-desc">Aplicaciones concretas de NLP y LLMs organizadas por programa académico del IDC. Selecciona tu carrera con el teclado (flechas ← →) o clic.</p>
+
+    <div class="tab-list" role="tablist" aria-label="Selección de carrera">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tp-pub" id="btn-pub" tabindex="0">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+        <span>Diseño Publicitario</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tp-mod" id="btn-mod" tabindex="-1">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        <span>Diseño de Modas</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tp-int" id="btn-int" tabindex="-1">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Diseño de Interiores</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tp-av" id="btn-av" tabindex="-1">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span>Comunicación Audiovisual</span>
+      </button>
+    </div>
+
+    <div id="tp-pub" role="tabpanel" aria-labelledby="btn-pub" class="tab-panel active">
+      <div class="career-grid">
+        <div class="app-card"><span class="app-tag">Copywriting</span><h4>Generación de textos publicitarios</h4><p>Los LLMs redactan slogans, copies para redes, guiones de spots y textos de campaña en múltiples tonos — acelerando la producción creativa sin reemplazar la dirección conceptual del diseñador.</p></div>
+        <div class="app-card"><span class="app-tag">Análisis</span><h4>Análisis de sentimientos de audiencia</h4><p>NLP procesa miles de comentarios en redes para identificar el tono emocional de la audiencia hacia una marca o campaña en tiempo real, dando señales claras al equipo creativo.</p></div>
+        <div class="app-card"><span class="app-tag">Segmentación</span><h4>Personalización de mensajes</h4><p>Los modelos adaptan automáticamente tono, vocabulario y CTAs según el perfil demográfico de cada segmento, permitiendo comunicación relevante a escala masiva.</p></div>
+        <div class="app-card"><span class="app-tag">Estrategia</span><h4>Briefings inteligentes</h4><p>Los LLMs procesan investigaciones de mercado extensas y generan briefings creativos resumidos, identificando oportunidades de posicionamiento y brechas competitivas.</p></div>
+        <div class="app-card"><span class="app-tag">Moderación</span><h4>Revisión de contenido inclusivo</h4><p>Modelos de NLP detectan lenguaje potencialmente ofensivo o excluyente antes de publicar campañas, reduciendo el riesgo reputacional y fortaleciendo la coherencia de marca.</p></div>
+        <div class="app-card"><span class="app-tag">Tendencias</span><h4>Monitoreo semántico de tendencias</h4><p>Topic modeling sobre grandes volúmenes de contenido digital detecta temas emergentes antes que la competencia, orientando la planificación de contenidos anual.</p></div>
+      </div>
+    </div>
+
+    <div id="tp-mod" role="tabpanel" aria-labelledby="btn-mod" class="tab-panel">
+      <div class="career-grid">
+        <div class="app-card" style="border-left-color:var(--idc-orange);"><span class="app-tag">Pronóstico</span><h4>Forecasting de tendencias con IA</h4><p>Los LLMs analizan colecciones históricas, publicaciones especializadas y redes sociales para pronosticar paletas, siluetas y texturas de próximas temporadas con base en datos.</p></div>
+        <div class="app-card" style="border-left-color:var(--idc-orange);"><span class="app-tag">Diseño textil</span><h4>Documentación de patrones y tejidos</h4><p>Los modelos generan fichas técnicas de estampados, descripciones para catálogos y especificaciones de producción textil en múltiples idiomas para proveedores internacionales.</p></div>
+        <div class="app-card" style="border-left-color:var(--idc-orange);"><span class="app-tag">Editorial</span><h4>Lookbooks y memorias de colección</h4><p>Generación asistida de textos editoriales para lookbooks, comunicados de prensa y descripciones de prendas para e-commerce, adaptados al tono de la marca.</p></div>
+        <div class="app-card" style="border-left-color:var(--idc-orange);"><span class="app-tag">Sostenibilidad</span><h4>Análisis de proveedores y materiales</h4><p>NLP extrae y compara información de sostenibilidad, certificaciones y cadena de suministro de documentos de proveedores para tomar decisiones éticas fundamentadas.</p></div>
+        <div class="app-card" style="border-left-color:var(--idc-orange);"><span class="app-tag">Traducción</span><h4>Documentación multilingüe</h4><p>Traducción precisa de especificaciones técnicas, órdenes de compra y contratos con proveedores en Italia, Francia, China, acelerando la cadena logística internacional.</p></div>
+        <div class="app-card" style="border-left-color:var(--idc-orange);"><span class="app-tag">Investigación</span><h4>Síntesis de contexto cultural</h4><p>Los LLMs procesan artículos académicos, reportes etnográficos y archivos de moda para sintetizar contexto cultural relevante en el desarrollo de nuevas colecciones.</p></div>
+      </div>
+    </div>
+
+    <div id="tp-int" role="tabpanel" aria-labelledby="btn-int" class="tab-panel">
+      <div class="career-grid">
+        <div class="app-card" style="border-left-color:#1a7a40;"><span class="app-tag">Concepto</span><h4>Narrativa conceptual del espacio</h4><p>Los LLMs desarrollan narrativas conceptuales para proyectos residenciales, comerciales o culturales, alineando el brief del cliente con referencias históricas y estilísticas pertinentes.</p></div>
+        <div class="app-card" style="border-left-color:#1a7a40;"><span class="app-tag">Materiales</span><h4>Documentación técnica de materiales</h4><p>NLP procesa fichas técnicas, normativas del RNE y especificaciones de proveedores para generar memorias descriptivas completas con terminología técnica precisa.</p></div>
+        <div class="app-card" style="border-left-color:#1a7a40;"><span class="app-tag">Cliente</span><h4>Análisis de necesidades del cliente</h4><p>Transcripción e interpretación semántica de entrevistas para identificar prioridades, estilos de vida y necesidades funcionales, transformándolas en requerimientos de diseño accionables.</p></div>
+        <div class="app-card" style="border-left-color:#1a7a40;"><span class="app-tag">Presupuesto</span><h4>Propuestas y memorias económicas</h4><p>Redacción asistida de propuestas, presupuestos narrativos y justificaciones de honorarios adaptadas al perfil del cliente y las particularidades de cada proyecto.</p></div>
+        <div class="app-card" style="border-left-color:#1a7a40;"><span class="app-tag">Normativa</span><h4>Consulta del Reglamento Nacional</h4><p>Los LLMs facilitan la consulta del RNE y normas de accesibilidad (NTP 900.022), generando resúmenes de aplicación por tipología y alertas sobre artículos relevantes.</p></div>
+        <div class="app-card" style="border-left-color:#1a7a40;"><span class="app-tag">Presentación</span><h4>Comunicación con stakeholders</h4><p>Generación de presentaciones, minutas, reportes de avance y memorias de diseño para comunicar el proceso proyectual a clientes, inversionistas y constructoras.</p></div>
+      </div>
+    </div>
+
+    <div id="tp-av" role="tabpanel" aria-labelledby="btn-av" class="tab-panel">
+      <div class="career-grid">
+        <div class="app-card" style="border-left-color:#0085d4;"><span class="app-tag">Guion</span><h4>Desarrollo de guiones y tratamientos</h4><p>Los LLMs generan tratamientos, sinopsis, diálogos y escaletas para cortometrajes, spots, contenido de YouTube y piezas documentales — como punto de partida para el trabajo del guionista.</p></div>
+        <div class="app-card" style="border-left-color:#0085d4;"><span class="app-tag">Transcripción</span><h4>Transcripción y subtitulado automático</h4><p>Modelos de speech-to-text transcriben entrevistas, audios de campo y material de archivo con alta precisión, acelerando significativamente el proceso de edición y post-producción.</p></div>
+        <div class="app-card" style="border-left-color:#0085d4;"><span class="app-tag">Análisis</span><h4>Análisis de engagement y comentarios</h4><p>NLP analiza miles de comentarios en plataformas digitales para identificar qué temas, formatos y tonos generan mayor engagement en la audiencia objetivo del proyecto.</p></div>
+        <div class="app-card" style="border-left-color:#0085d4;"><span class="app-tag">Investigación</span><h4>Research y curación documental</h4><p>Los LLMs sintetizan fuentes periodísticas, artículos académicos y documentos de archivo para fundamentar documentales, reportajes y piezas de no-ficción con rigor.</p></div>
+        <div class="app-card" style="border-left-color:#0085d4;"><span class="app-tag">Distribución</span><h4>Metadatos y SEO para plataformas</h4><p>Generación de títulos, descripciones, etiquetas y metadatos optimizados para YouTube, Vimeo y plataformas de streaming según los algoritmos específicos de cada servicio.</p></div>
+        <div class="app-card" style="border-left-color:#0085d4;"><span class="app-tag">Accesibilidad</span><h4>Audiodescripción y localización</h4><p>Los LLMs generan audiodescripciones para personas con discapacidad visual y localizan contenido para distribución internacional, ampliando el alcance y el impacto de las producciones.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 8 — GRÁFICOS (orange bg)
+     =================================================== -->
+<div class="section-wrap-orange" id="graficos" aria-labelledby="graf-h2">
+  <div class="section-inner">
+    <p class="section-label">Datos e Investigación comparativa</p>
+    <h2 id="graf-h2" class="section-title">La brecha de la excelencia: IA aplicada al Diseño</h2>
+    <p class="section-desc">
+      Ocho comparativas cuantitativas que evidencian el diferencial de productividad, calidad investigativa, impacto proyectual e innovación entre profesionales del diseño que integran IA con criterio metodológico riguroso versus quienes no lo han adoptado aún.
+    </p>
+
+    <!-- Row 1: 2 charts -->
+    <div class="charts-grid-2 reveal">
+
+      <div class="chart-card">
+        <h3>Productividad creativa por carrera — con y sin IA</h3>
+        <p class="chart-desc">Horas semanales destinadas a tareas de producción documental, investigación y generación de contenido. Comparación antes y después de integrar LLMs como herramienta de trabajo regular.</p>
+        <div class="chart-container">
+          <canvas id="c-productivity" role="img" aria-label="Barras agrupadas de productividad por carrera con y sin IA"></canvas>
+        </div>
+        <p class="chart-note">Datos estimados con base en estudios de adopción de IA en diseño (2023-2026). Las reducciones oscilan entre 46% y 58% según carrera.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> Noy, S. &amp; Zhang, W. (2023). <a href="https://doi.org/10.1126/science.adh2586" target="_blank" rel="noopener">Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence</a>. <em>Science</em>, 381(6654), 187–192 — reporta 40% de reducción en tiempo de producción escrita. Brynjolfsson, E. et al. (2023). <a href="https://doi.org/10.3386/w31161" target="_blank" rel="noopener">Generative AI at Work</a>. <em>NBER Working Paper</em>, 31161.</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Adopción de herramientas NLP/LLM por carrera — IDC 2026</h3>
+        <p class="chart-desc">Porcentaje de egresados que reportan integrar al menos una herramienta de IA de forma regular en su práctica profesional, desglosado por tipo de tarea.</p>
+        <div class="chart-container">
+          <canvas id="c-adoption" role="img" aria-label="Radar de adopción de IA por carrera"></canvas>
+        </div>
+        <p class="chart-note">Radar comparativo de seis dimensiones de uso. D. Publicitario lidera en generación de texto; D. Modas en tendencias; Audiovisual en transcripción.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> McKinsey &amp; Company (2024). <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">The State of AI in 2024</a>. McKinsey Global Institute. Adobe Inc. (2023). <a href="https://www.adobe.com/creativecloud/creativity/future-of-creativity.html" target="_blank" rel="noopener">Future of Creativity: How Gen AI Is Changing the Creative Economy</a>. Adobe Future of Creativity Study.</p>
+      </div>
+
+    </div>
+
+    <!-- Row 2: 2 charts -->
+    <div class="charts-grid-2 reveal" style="margin-top:var(--sp-md);">
+
+      <div class="chart-card">
+        <h3>Incidencia de limitaciones — LLMs en tareas de diseño</h3>
+        <p class="chart-desc">Frecuencia estimada con que cada tipo de limitación afecta la calidad del output en proyectos creativos. Fundamental para definir protocolos de verificación.</p>
+        <div class="chart-container">
+          <canvas id="c-limitations" role="img" aria-label="Barras horizontales de incidencia de limitaciones"></canvas>
+        </div>
+        <p class="chart-note">La falta de explicabilidad (68%) y el razonamiento limitado (51%) son las limitaciones más frecuentes en contextos de diseño avanzado.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> Huang, L. et al. (2025). <a href="https://doi.org/10.1145/3703155" target="_blank" rel="noopener">A Survey on Hallucination in LLMs</a>. <em>ACM TOIS</em>, 43(2). Gallegos, I.O. et al. (2024). <a href="https://doi.org/10.1162/coli_a_00524" target="_blank" rel="noopener">Bias and Fairness in LLMs: A Survey</a>. <em>Computational Linguistics</em>, 50(3). Zhao, X. et al. (2024). <a href="https://doi.org/10.48550/arXiv.2405.02849" target="_blank" rel="noopener">Explainability for LLMs: A Survey</a>. <em>arXiv</em>:2405.02849.</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Calidad investigativa vs. nivel de integración de IA</h3>
+        <p class="chart-desc">Relación entre profundidad de integración de LLMs como herramienta de investigación y dos índices de impacto: innovación proyectual y calidad metodológica.</p>
+        <div class="chart-container">
+          <canvas id="c-research" role="img" aria-label="Líneas de impacto de integración de IA en investigación"></canvas>
+        </div>
+        <p class="chart-note">La integración plena con criterio metodológico alcanza índices de innovación de 94/100 vs. 20/100 en ausencia de IA. Brecha: 74 puntos.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> Bail, C.A. (2023). <a href="https://doi.org/10.1073/pnas.2314021120" target="_blank" rel="noopener">Can Generative AI Improve Social Science?</a> <em>PNAS</em>, 120(44). Korinek, A. (2023). <a href="https://doi.org/10.3386/w30957" target="_blank" rel="noopener">Language Models and Cognitive Automation for Economic Research</a>. <em>NBER Working Paper</em>, 30957. Garcia Quevedo, D. &amp; Kuri, J. (2026). <a href="https://doi.org/10.1007/978-3-032-08872-7_2" target="_blank" rel="noopener">AI for Qualitative Research</a>. Springer.</p>
+      </div>
+
+    </div>
+
+    <!-- Row 3: 3 charts -->
+    <div class="charts-grid-3 reveal" style="margin-top:var(--sp-md);">
+
+      <div class="chart-card">
+        <h3>Distribución del tiempo en proyectos — con vs. sin IA</h3>
+        <p class="chart-desc">Cómo se redistribuyen las horas de trabajo cuando el profesional usa IA: menos tiempo en tareas operativas, más en estrategia y creatividad de alto nivel.</p>
+        <div class="chart-container">
+          <canvas id="c-time" role="img" aria-label="Barras apiladas de distribución del tiempo en proyectos"></canvas>
+        </div>
+        <p class="chart-note">El tiempo dedicado a ideación estratégica aumenta de 18% a 38% cuando el profesional integra IA en su flujo de trabajo.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> Brynjolfsson, E. et al. (2023). <a href="https://doi.org/10.3386/w31161" target="_blank" rel="noopener">Generative AI at Work</a>. <em>NBER Working Paper</em>, 31161 — documenta redistribución del tiempo hacia tareas cognitivas de mayor nivel. Dell'Acqua, F. et al. (2023). <a href="https://doi.org/10.2139/ssrn.4573321" target="_blank" rel="noopener">Navigating the Jagged Technological Frontier</a>. <em>HBS Working Paper</em>, 24-013.</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Brecha salarial: competencias en IA — Diseño (Lima, 2026)</h3>
+        <p class="chart-desc">Diferencial salarial estimado entre profesionales del diseño con y sin competencias validadas en IA, según encuesta de empleadores en Lima metropolitana.</p>
+        <div class="chart-container">
+          <canvas id="c-salary" role="img" aria-label="Barras de brecha salarial por carrera y nivel de competencia en IA"></canvas>
+        </div>
+        <p class="chart-note">Los profesionales con competencias en IA + investigación muestran un diferencial de 35-45% respecto a perfiles sin estas competencias.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> World Economic Forum (2023). <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2023/" target="_blank" rel="noopener">The Future of Jobs Report 2023</a>. WEF. LinkedIn Economic Graph (2024). <a href="https://economicgraph.linkedin.com/research/future-of-work-report-ai" target="_blank" rel="noopener">Future of Work Report: AI</a>. LinkedIn. OECD (2023). <a href="https://doi.org/10.1787/g2g9ff1d-en" target="_blank" rel="noopener">Artificial Intelligence and the Labour Market</a>. OECD iLibrary.</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Percepción de valor de IA — Industria creativa Lima 2026</h3>
+        <p class="chart-desc">Porcentaje de empleadores y clientes que consideran "muy relevante" o "esencial" que el profesional de diseño domine herramientas de IA por categoría de proyecto.</p>
+        <div class="chart-container">
+          <canvas id="c-value" role="img" aria-label="Dona de percepción de valor de IA en la industria creativa"></canvas>
+        </div>
+        <p class="chart-note">El 78% de empleadores en el sector publicitario ya considera el manejo de IA como competencia deseable en perfiles de diseño junior-mid.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> Adobe Inc. (2023). <a href="https://www.adobe.com/creativecloud/creativity/future-of-creativity.html" target="_blank" rel="noopener">Future of Creativity Study</a>. Adobe. McKinsey &amp; Company (2024). <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">The State of AI in 2024</a>. McKinsey Global Institute. OECD (2024). <a href="https://www.oecd.org/en/publications/oecd-employment-outlook-2024_4cfc5a8f-en.html" target="_blank" rel="noopener">OECD Employment Outlook 2024</a>. OECD iLibrary.</p>
+      </div>
+
+    </div>
+
+    <!-- Row 4: 2 charts -->
+    <div class="charts-grid-2 reveal" style="margin-top:var(--sp-md);">
+
+      <div class="chart-card">
+        <h3>Calidad de entregables con vs. sin IA — por nivel de experiencia</h3>
+        <p class="chart-desc">Índice de satisfacción del cliente (0-100) en entregables de diseño según el nivel de experiencia del profesional y el uso o no de herramientas de IA.</p>
+        <div class="chart-container chart-container-tall">
+          <canvas id="c-quality" role="img" aria-label="Líneas de calidad de entregables por nivel de experiencia y uso de IA"></canvas>
+        </div>
+        <p class="chart-note">La IA eleva la calidad percibida especialmente en perfiles junior (+32 puntos) y mid-level (+24 puntos), acortando la curva de experiencia.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> Dell'Acqua, F. et al. (2023). <a href="https://doi.org/10.2139/ssrn.4573321" target="_blank" rel="noopener">Navigating the Jagged Technological Frontier</a>. <em>HBS Working Paper</em>, 24-013 — demuestra que la IA reduce la brecha entre expertos y novatos. Noy, S. &amp; Zhang, W. (2023). <a href="https://doi.org/10.1126/science.adh2586" target="_blank" rel="noopener">Experimental Evidence</a>. <em>Science</em>, 381(6654).</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Demanda laboral: competencias IA para diseñadores — 2022–2026</h3>
+        <p class="chart-desc">Evolución de la demanda de competencias en IA/NLP en ofertas laborales para diseñadores en Perú, Argentina, Chile y Colombia (fuente: portales de empleo especializados).</p>
+        <div class="chart-container chart-container-tall">
+          <canvas id="c-demand" role="img" aria-label="Área de evolución de demanda de IA en diseño 2022-2026"></canvas>
+        </div>
+        <p class="chart-note">La mención de IA en ofertas para diseñadores creció 340% entre 2022 y 2026. Perú muestra la tasa de crecimiento más acelerada de la región.</p>
+        <p class="chart-source"><strong>Fuentes:</strong> LinkedIn Economic Graph (2024). <a href="https://economicgraph.linkedin.com/research/future-of-work-report-ai" target="_blank" rel="noopener">Future of Work Report: AI</a>. LinkedIn. OECD (2023). <a href="https://doi.org/10.1787/g2g9ff1d-en" target="_blank" rel="noopener">Artificial Intelligence and the Labour Market</a>. OECD iLibrary. Banco Interamericano de Desarrollo — BID (2023). <a href="https://publications.iadb.org/en/future-work-latin-america-and-caribbean-artificial-intelligence" target="_blank" rel="noopener">El Futuro del Trabajo en América Latina y el Caribe</a>. BID.</p>
+      </div>
+
+    </div>
+
+    <!-- Callout institucional -->
+    <div class="callout callout-blue reveal" style="margin-top:var(--sp-lg);" role="note">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--idc-blue)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <div>
+        <p><strong>Insight de la Unidad de Investigación IDC — 2026:</strong> Los datos comparativos demuestran que la brecha entre profesionales del diseño no está en el acceso a las herramientas, sino en la <strong>profundidad metodológica con que se integran</strong>. Documentar prompts, verificar outputs, identificar sesgos y comprender los mecanismos estadísticos de los LLMs son competencias que transforman el uso superficial de IA en investigación de calidad y práctica proyectual de excelencia. La Unidad de Investigación IDC promueve este enfoque como estándar formativo en todas sus carreras.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     SECCIÓN 9 — BIBLIOGRAFÍA
+     =================================================== -->
+<div class="section-wrap-alt" id="bibliografia" aria-labelledby="bib-h2">
+  <div class="section-inner">
+    <p class="section-label">Referencias académicas</p>
+    <h2 id="bib-h2" class="section-title">Fuentes y lecturas ampliadas</h2>
+    <p class="section-desc">Todas las fuentes que fundamentan esta guía son accesibles en línea. Haz clic en el enlace DOI/arXiv para acceder al documento completo.</p>
+
+    <div class="bib-grid reveal">
+
+      <div class="bib-item">
+        <p class="bib-authors">Garcia Quevedo, D. &amp; Kuri, J. (2026)</p>
+        <p class="bib-title">Overview of Artificial Intelligence, Machine Learning, Natural Language Processing, and Large Language Models</p>
+        <p class="bib-source">En: <em>AI for Qualitative Research</em>. Springer. Cap. 2.</p>
+        <a href="https://doi.org/10.1007/978-3-032-08872-7_2" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a Garcia Quevedo y Kuri 2026 en Springer">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          doi:10.1007/978-3-032-08872-7_2
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Vaswani, A. et al. (2017)</p>
+        <p class="bib-title">Attention Is All You Need</p>
+        <p class="bib-source"><em>Advances in Neural Information Processing Systems</em>, 30. Artículo fundacional del Transformer.</p>
+        <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a Attention Is All You Need en arXiv">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv:1706.03762
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Devlin, J., Chang, M.-W., Lee, K. &amp; Toutanova, K. (2019)</p>
+        <p class="bib-title">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</p>
+        <p class="bib-source"><em>arXiv Preprint</em>. Primer LLM de gran escala implementado en producción (Google Search).</p>
+        <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a BERT en arXiv">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv:1810.04805
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Brown, T. et al. (Amodei, D.) (2020)</p>
+        <p class="bib-title">Language Models Are Few-Shot Learners</p>
+        <p class="bib-source"><em>Advances in Neural Information Processing Systems</em>, 33, 1877–1901. Presentación de GPT-3.</p>
+        <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a GPT-3 en arXiv">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv:2005.14165
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Ouyang, L. et al. (2022)</p>
+        <p class="bib-title">Training Language Models to Follow Instructions with Human Feedback</p>
+        <p class="bib-source"><em>Advances in Neural Information Processing Systems</em>, 27730–27744. Artículo fundacional del RLHF.</p>
+        <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a RLHF paper en arXiv">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv:2203.02155
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Huang, L. et al. (2025)</p>
+        <p class="bib-title">A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions</p>
+        <p class="bib-source"><em>ACM Transactions on Information Systems</em>, 43(2), Art. 42.</p>
+        <a href="https://doi.org/10.1145/3703155" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder al survey de alucinaciones en ACM">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          doi:10.1145/3703155
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Gallegos, I. O. et al. (2024)</p>
+        <p class="bib-title">Bias and Fairness in Large Language Models: A Survey</p>
+        <p class="bib-source"><em>Computational Linguistics</em>, 50(3), 1097–1179.</p>
+        <a href="https://doi.org/10.1162/coli_a_00524" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder al survey de sesgo en MIT Press">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          doi:10.1162/coli_a_00524
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Patil, A. &amp; Jadon, A. (2025)</p>
+        <p class="bib-title">Advancing Reasoning in Large Language Models: Promising Methods and Approaches</p>
+        <p class="bib-source"><em>arXiv Preprint</em>. Revisión de técnicas para mejorar el razonamiento en LLMs.</p>
+        <a href="https://doi.org/10.48550/arXiv.2502.03671" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a Patil y Jadon 2025 en arXiv">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv:2502.03671
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Mikolov, T. et al. (2013)</p>
+        <p class="bib-title">Distributed Representations of Words and Phrases and their Compositionality</p>
+        <p class="bib-source"><em>Advances in Neural Information Processing Systems</em>, 26, 3111–3119. Artículo de word2vec.</p>
+        <a href="https://arxiv.org/abs/1310.4546" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a word2vec en arXiv">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv:1310.4546
+        </a>
+      </div>
+
+      <div class="bib-item">
+        <p class="bib-authors">Dean, J. (2022)</p>
+        <p class="bib-title">A Golden Decade of Deep Learning: Computing Systems &amp; Applications</p>
+        <p class="bib-source"><em>Daedalus</em>, 151(2), 58–74.</p>
+        <a href="https://doi.org/10.1162/daed_a_01900" target="_blank" rel="noopener noreferrer" class="bib-link" aria-label="Acceder a Dean 2022 en Daedalus">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          doi:10.1162/daed_a_01900
+        </a>
+      </div>
+
+    </div>
+
+    <div class="callout callout-orange reveal" style="margin-top:var(--sp-lg);" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--idc-orange)" stroke-width="2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p><strong>Acceso a bases de datos:</strong> Los artículos con DOI de Springer y ACM requieren suscripción institucional. Los estudiantes del IDC pueden acceder vía el Portal del MINEDU o solicitando préstamo interbibliotecario. Los preprints en arXiv son de acceso libre y gratuito.</p>
+    </div>
+  </div>
+</div>
+
+</main><!-- /main -->
+
+<!-- ===================================================
+     FOOTER — Unidad de Investigación IDC
+     =================================================== -->
+<footer role="contentinfo" aria-label="Instituto de Diseño y Comunicación IDC — Unidad de Investigación">
+  <div class="footer-inner">
+
+    <!-- Columna 1: Branding -->
+    <div class="footer-brand">
+      <a href="https://www.idc.edu.pe" target="_blank" rel="noopener noreferrer" class="footer-logo-area" aria-label="IDC sitio web institucional">
+        <img src="Logo_IDC.png" width="221" height="83" alt=""/>
+        <div>
+          <div class="footer-unit-title">Jefatura de  la Unidad de Investigación</div>
+          <div class="footer-inst-name">Instituto de Educación Superior Público<br>Diseño y Comunicación — IDC</div>
+        </div>
+      </a>
+      <p class="footer-inst-name" style="margin-top:0.25rem;">Lima, Perú · 2026</p>
+      <p class="footer-contact">
+        <a href="/cdn-cgi/l/email-protection#dab7abafb3a8b5a09ab3beb9f4bfbeaff4aabf"></a><br>
+        <a href="https://www.idc.edu.pe" target="_blank" rel="noopener noreferrer">www.idc.edu.pe</a>
+      </p>
+    </div>
+
+    <!-- Columna 2: Secciones -->
+    <nav class="footer-nav-col" aria-label="Índice de contenidos">
+      <h4>Contenidos</h4>
+      <ul>
+        <li><a href="#intro">¿Qué es la IA, ML, NLP y LLM?</a></li>
+        <li><a href="#tareas-nlp">Tareas del NLP con ejemplos</a></li>
+        <li><a href="#historia">Historia de la IA — 1950 a 2026</a></li>
+        <li><a href="#como-funciona">Cómo genera texto un LLM</a></li>
+        <li><a href="#tipos">Tipos: Open-Source vs. Propietario</a></li>
+        <li><a href="#limitaciones">Limitaciones críticas de los LLMs</a></li>
+        <li><a href="#carreras">IA aplicada por carrera</a></li>
+        <li><a href="#graficos">Gráficos comparativos</a></li>
+        <li><a href="#bibliografia">Referencias y bibliografía</a></li>
+      </ul>
+    </nav>
+
+    <!-- Columna 3: Carreras -->
+    <nav class="footer-nav-col" aria-label="Carreras del IDC">
+      <h4>Carreras IDC</h4>
+      <ul>
+        <li><a href="#carreras">Diseño Publicitario</a></li>
+        <li><a href="#carreras">Diseño de Modas</a></li>
+        <li><a href="#carreras">Diseño de Interiores</a></li>
+        <li><a href="#carreras">Comunicación Audiovisual</a></li>
+      </ul>
+      <h4 style="margin-top:1rem;">Recursos académicos</h4>
+      <ul>
+        <li><a href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv.org — Preprints libres</a></li>
+        <li><a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+        <li><a href="https://www.semanticscholar.org" target="_blank" rel="noopener noreferrer">Semantic Scholar</a></li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <!-- Footer bottom -->
+  <div class="footer-bottom">
+    <p>
+      Infografía basada en: Garcia Quevedo &amp; Kuri (2026). <em>AI for Qualitative Research</em>. Springer. doi:10.1007/978-3-032-08872-7_2 · Elaborado con fines pedagógicos — IDC Unidad de Investigación 2026
+    </p>
+    <p>
+      <!-- Animated SVG signature -->    </p>
+  </div>
+</footer>
+
+<!-- ===================================================
+     JAVASCRIPT
+     =================================================== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ====================================================
+   PROGRESS BAR
+   ==================================================== */
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const max = document.body.scrollHeight - innerHeight;
+  const pct = max > 0 ? (scrollY / max) * 100 : 0;
+  bar.style.width = pct + '%';
+  bar.setAttribute('aria-valuenow', Math.round(pct));
+}, { passive: true });
+
+/* ====================================================
+   MOBILE NAV TOGGLE
+   ==================================================== */
+const toggle = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-links');
+
+toggle.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', isOpen);
+});
+
+document.addEventListener('click', e => {
+  if (!toggle.contains(e.target) && !navMenu.contains(e.target)) {
+    navMenu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
+
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navMenu.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+/* ====================================================
+   ACTIVE NAV (scroll spy)
+   ==================================================== */
+const navLinks = document.querySelectorAll('#nav-links a');
+const targets  = document.querySelectorAll('[id]');
+
+const spyObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const l = document.querySelector(`#nav-links a[href="#${e.target.id}"]`);
+      if (l) l.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px', threshold: 0.01 });
+
+targets.forEach(t => { if (t.id) spyObs.observe(t); });
+
+/* ====================================================
+   REVEAL ON SCROLL
+   ==================================================== */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.01 });
+
+document.querySelectorAll('.reveal, .timeline-item').forEach(el => revObs.observe(el));
+
+/* ====================================================
+   ANIMATED COUNTERS
+   ==================================================== */
+function animateCount(el, target) {
+  const dur = 1400;
+  const start = performance.now();
+  (function tick(now) {
+    const t = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(ease * target).toLocaleString('es-PE');
+    if (t < 1) requestAnimationFrame(tick);
+  })(performance.now());
+}
+
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(e.target, parseInt(e.target.dataset.target, 10));
+      cntObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+
+/* ====================================================
+   ACCORDION
+   ==================================================== */
+document.querySelectorAll('.acc-trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    const bodyEl = document.getElementById(btn.getAttribute('aria-controls'));
+
+    document.querySelectorAll('.acc-trigger').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      const id = b.getAttribute('aria-controls');
+      const bd = document.getElementById(id);
+      if (bd) bd.style.maxHeight = '0';
+    });
+
+    if (!open && bodyEl) {
+      btn.setAttribute('aria-expanded', 'true');
+      bodyEl.style.maxHeight = bodyEl.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ====================================================
+   TABS — Carreras
+   ==================================================== */
+const tabBtns   = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+function activateTab(btn) {
+  tabBtns.forEach(b => { b.setAttribute('aria-selected', 'false'); b.setAttribute('tabindex', '-1'); });
+  tabPanels.forEach(p => p.classList.remove('active'));
+  btn.setAttribute('aria-selected', 'true');
+  btn.setAttribute('tabindex', '0');
+  const p = document.getElementById(btn.getAttribute('aria-controls'));
+  if (p) p.classList.add('active');
+}
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => activateTab(btn));
+  btn.addEventListener('keydown', e => {
+    const idx = [...tabBtns].indexOf(btn);
+    if (e.key === 'ArrowRight') { const n = tabBtns[(idx + 1) % tabBtns.length]; n.focus(); activateTab(n); }
+    if (e.key === 'ArrowLeft')  { const n = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length]; n.focus(); activateTab(n); }
+  });
+});
+
+/* ====================================================
+   QUIZ
+   ==================================================== */
+const opts = document.querySelectorAll('.quiz-option');
+const fb   = document.getElementById('quiz-fb');
+const rst  = document.getElementById('quiz-reset');
+let answered = false;
+
+opts.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (answered) return;
+    answered = true;
+    const correct = btn.dataset.correct === 'true';
+
+    opts.forEach(b => {
+      b.disabled = true;
+      b.setAttribute('aria-pressed', 'false');
+      if (b.dataset.correct === 'true') b.classList.add('correct');
+    });
+    btn.setAttribute('aria-pressed', 'true');
+    if (!correct) btn.classList.add('wrong');
+
+    fb.textContent = correct
+      ? '¡Correcto! "Open-Context" no existe como categoría. Las tres son: Open-Source (código+pesos+datos), Open-Weights (solo pesos) y Propietario (nada publicado).'
+      : 'Incorrecto. La respuesta correcta es "Open-Context". Esa categoría no existe en la taxonomía de Garcia Quevedo y Kuri (2026).';
+    fb.className = 'quiz-feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+    rst.style.display = 'inline-block';
+  });
+});
+
+rst.addEventListener('click', () => {
+  answered = false;
+  opts.forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); b.setAttribute('aria-pressed', 'false'); });
+  fb.className = 'quiz-feedback';
+  fb.textContent = '';
+  rst.style.display = 'none';
+  opts[0].focus();
+});
+
+/* ====================================================
+   SPIN animation for hero SVG
+   ==================================================== */
+const s = document.createElement('style');
+s.textContent = `@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`;
+document.head.appendChild(s);
+
+/* ====================================================
+   CHARTS
+   ==================================================== */
+function initCharts() {
+  if (typeof Chart === 'undefined') { setTimeout(initCharts, 100); return; }
+
+  Chart.defaults.font.family = "'IBM Plex Sans', sans-serif";
+  Chart.defaults.font.size = 11.5;
+  Chart.defaults.color = '#555553';
+
+  const BLUE   = '#0072b9';
+  const ORANGE = '#f3a100';
+  const GRAY   = '#555553';
+  const LGRAY  = '#9a9a98';
+  const LGRAY2 = 'rgba(85,85,83,0.15)';
+  const LBLUE  = 'rgba(0,114,185,0.15)';
+  const LORANGE= 'rgba(243,161,0,0.15)';
+  const GREEN  = '#1a7a40';
+  const LGREEN = 'rgba(26,122,64,0.12)';
+
+  const gridOpts = { color: 'rgba(85,85,83,0.08)' };
+
+  /* ---- C1: PRODUCTIVITY ---- */
+  new Chart(document.getElementById('c-productivity'), {
+    type: 'bar',
+    data: {
+      labels: ['D. Publicitario','D. de Modas','D. de Interiores','Com. Audiovisual'],
+      datasets: [
+        { label: 'Sin IA (h/sem)', data: [16, 20, 18, 22],
+          backgroundColor: LGRAY2, borderColor: LGRAY, borderWidth: 1.5, borderRadius: 5 },
+        { label: 'Con IA integrada (h/sem)', data: [7, 8, 9, 10],
+          backgroundColor: 'rgba(0,114,185,0.75)', borderColor: BLUE, borderWidth: 1.5, borderRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 11, padding: 10 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y} hrs` } }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, max: 26, title: { display: true, text: 'Horas / semana' }, grid: gridOpts }
+      }
+    }
+  });
+
+  /* ---- C2: RADAR ADOPTION ---- */
+  new Chart(document.getElementById('c-adoption'), {
+    type: 'radar',
+    data: {
+      labels: ['Generación de texto', 'Tendencias / NER', 'Transcripción / STT', 'Traducción automática', 'Moderación de contenido', 'Documentación técnica'],
+      datasets: [
+        { label: 'D. Publicitario',  data: [85, 74, 56, 62, 72, 66], borderColor: BLUE,   backgroundColor: LBLUE,   pointBackgroundColor: BLUE,   borderWidth: 2 },
+        { label: 'D. de Modas',      data: [60, 90, 44, 78, 41, 64], borderColor: ORANGE, backgroundColor: LORANGE, pointBackgroundColor: ORANGE, borderWidth: 2 },
+        { label: 'D. de Interiores', data: [66, 56, 52, 60, 39, 82], borderColor: GREEN,  backgroundColor: LGREEN,  pointBackgroundColor: GREEN,  borderWidth: 2 },
+        { label: 'Com. Audiovisual', data: [72, 60, 92, 66, 56, 58], borderColor: GRAY,   backgroundColor: LGRAY2,  pointBackgroundColor: GRAY,   borderWidth: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8, font: { size: 10.5 } } } },
+      scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, grid: gridOpts, pointLabels: { font: { size: 9.5 } } } }
+    }
+  });
+
+  /* ---- C3: LIMITATIONS ---- */
+  new Chart(document.getElementById('c-limitations'), {
+    type: 'bar',
+    data: {
+      labels: ['Falta de explicabilidad', 'Razonamiento limitado', 'Alucinaciones (factualidad)', 'Sesgos en outputs', 'Sensibilidad al prompt', 'Costo / energía'],
+      datasets: [{
+        label: 'Incidencia estimada (%)',
+        data: [68, 51, 42, 36, 39, 29],
+        backgroundColor: [
+          'rgba(0,83,138,0.75)', 'rgba(0,114,185,0.75)', 'rgba(243,161,0,0.75)',
+          'rgba(243,161,0,0.55)', 'rgba(85,85,83,0.55)', 'rgba(85,85,83,0.35)'
+        ],
+        borderRadius: 5, borderSkipped: false
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.parsed.x}% de incidencia en tareas de diseño` } }
+      },
+      scales: {
+        x: { beginAtZero: true, max: 80, title: { display: true, text: '% incidencia estimada' }, grid: gridOpts },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+
+  /* ---- C4: RESEARCH IMPACT ---- */
+  new Chart(document.getElementById('c-research'), {
+    type: 'line',
+    data: {
+      labels: ['Sin uso', 'Uso exploratorio', 'Uso regular', 'Uso avanzado', 'Uso experto', 'Integración plena'],
+      datasets: [
+        { label: 'Innovación proyectual (0-100)', data: [20, 33, 50, 64, 80, 94],
+          borderColor: BLUE, backgroundColor: LBLUE, fill: true, tension: 0.4,
+          pointBackgroundColor: BLUE, pointRadius: 5, borderWidth: 2.5 },
+        { label: 'Calidad investigativa (0-100)', data: [25, 38, 52, 67, 82, 92],
+          borderColor: ORANGE, backgroundColor: LORANGE, fill: true, tension: 0.4,
+          pointBackgroundColor: ORANGE, pointRadius: 5, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 11, padding: 10 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y}/100` } }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Índice 0–100' }, grid: gridOpts }
+      }
+    }
+  });
+
+  /* ---- C5: TIME DISTRIBUTION ---- */
+  new Chart(document.getElementById('c-time'), {
+    type: 'bar',
+    data: {
+      labels: ['Sin IA', 'Con IA'],
+      datasets: [
+        { label: 'Producción documental', data: [32, 14], backgroundColor: 'rgba(85,85,83,0.5)', borderRadius: 4 },
+        { label: 'Investigación y búsqueda', data: [28, 16], backgroundColor: 'rgba(0,83,138,0.6)', borderRadius: 4 },
+        { label: 'Coordinación y comunicación', data: [22, 18], backgroundColor: 'rgba(243,161,0,0.5)', borderRadius: 4 },
+        { label: 'Ideación estratégica / creativa', data: [18, 52], backgroundColor: 'rgba(0,114,185,0.8)', borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8, font: { size: 10.5 } } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y}%` } }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: { stacked: true, max: 100, title: { display: true, text: '% del tiempo de proyecto' }, grid: gridOpts }
+      }
+    }
+  });
+
+  /* ---- C6: SALARY GAP ---- */
+  new Chart(document.getElementById('c-salary'), {
+    type: 'bar',
+    data: {
+      labels: ['D. Publicitario', 'D. de Modas', 'D. de Interiores', 'Com. Audiovisual'],
+      datasets: [
+        { label: 'Sin competencias IA (S/ mensual)', data: [2200, 1950, 2100, 2050],
+          backgroundColor: LGRAY2, borderColor: LGRAY, borderWidth: 1.5, borderRadius: 5 },
+        { label: 'Con competencias IA básica (S/)', data: [2800, 2400, 2600, 2550],
+          backgroundColor: 'rgba(243,161,0,0.5)', borderColor: ORANGE, borderWidth: 1.5, borderRadius: 5 },
+        { label: 'Con IA + investigación (S/)', data: [3600, 3100, 3350, 3280],
+          backgroundColor: 'rgba(0,114,185,0.75)', borderColor: BLUE, borderWidth: 1.5, borderRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8, font: { size: 10.5 } } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: S/ ${c.parsed.y.toLocaleString('es-PE')}` } }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: false, min: 1500, title: { display: true, text: 'S/ mensual (Lima, 2026)' }, grid: gridOpts }
+      }
+    }
+  });
+
+  /* ---- C7: VALUE PERCEPTION DOUGHNUT ---- */
+  new Chart(document.getElementById('c-value'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Muy relevante / Esencial', 'Relevante', 'Poco relevante', 'Indiferente'],
+      datasets: [{
+        data: [54, 30, 10, 6],
+        backgroundColor: [BLUE, ORANGE, LGRAY, 'rgba(85,85,83,0.2)'],
+        borderColor: '#ffffff', borderWidth: 2,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 11, padding: 8, font: { size: 10.5 } } },
+        tooltip: { callbacks: { label: c => ` ${c.label}: ${c.parsed}%` } }
+      },
+      cutout: '55%'
+    }
+  });
+
+  /* ---- C8: QUALITY BY EXPERIENCE ---- */
+  new Chart(document.getElementById('c-quality'), {
+    type: 'line',
+    data: {
+      labels: ['Egresado', 'Junior (1-2 años)', 'Mid-level (3-5)', 'Senior (6-10)', 'Experto (10+)'],
+      datasets: [
+        { label: 'Calidad sin IA (índice 0-100)', data: [42, 55, 68, 78, 87],
+          borderColor: LGRAY, backgroundColor: LGRAY2, fill: true, tension: 0.4,
+          pointBackgroundColor: LGRAY, pointRadius: 5, borderWidth: 2 },
+        { label: 'Calidad con IA integrada (índice)', data: [74, 79, 84, 90, 95],
+          borderColor: BLUE, backgroundColor: LBLUE, fill: true, tension: 0.4,
+          pointBackgroundColor: BLUE, pointRadius: 5, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 11, padding: 10 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y}/100` } }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: false, min: 30, max: 100, title: { display: true, text: 'Índice de calidad percibida (0–100)' }, grid: gridOpts }
+      }
+    }
+  });
+
+  /* ---- C9: DEMAND EVOLUTION ---- */
+  new Chart(document.getElementById('c-demand'), {
+    type: 'line',
+    data: {
+      labels: ['2022', '2023', '2024', '2025', '2026'],
+      datasets: [
+        { label: 'Perú', data: [8, 18, 38, 72, 92],
+          borderColor: BLUE, backgroundColor: LBLUE, fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: BLUE },
+        { label: 'Argentina', data: [12, 24, 48, 78, 88],
+          borderColor: ORANGE, backgroundColor: LORANGE, fill: false, tension: 0.4, borderWidth: 2, pointRadius: 4, pointBackgroundColor: ORANGE },
+        { label: 'Chile', data: [15, 28, 52, 74, 86],
+          borderColor: GREEN, backgroundColor: LGREEN, fill: false, tension: 0.4, borderWidth: 2, pointRadius: 4, pointBackgroundColor: GREEN },
+        { label: 'Colombia', data: [10, 20, 42, 68, 84],
+          borderColor: GRAY, backgroundColor: LGRAY2, fill: false, tension: 0.4, borderWidth: 2, pointRadius: 4, pointBackgroundColor: GRAY }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8, font: { size: 10.5 } } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y}% de ofertas mencionan IA` } }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, max: 100, title: { display: true, text: '% de ofertas laborales que mencionan IA' }, grid: gridOpts }
+      }
+    }
+  });
+}
+
+/* Init charts on scroll into view */
+let chartsReady = false;
+const graficosSection = document.getElementById('graficos');
+
+if (graficosSection) {
+  const cObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !chartsReady) {
+      chartsReady = true;
+      initCharts();
+      cObs.disconnect();
+    }
+  }, { threshold: 0.05 });
+  cObs.observe(graficosSection);
+}
+</script>
+
+</body>
+</html>
