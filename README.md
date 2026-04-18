@@ -1,204 +1,220 @@
-# Infografía Interactiva: IA & LLMs para el Diseño
-### Instituto de Educación Superior Público Diseño y Comunicación — IDC
-**Unidad de Investigación · Lima, Perú · 2026**
+# Brief Grupal · Proyecto Ilustrador · Hora 4
+
+**Instituto de Educación Superior Público IDC — Diseño & Comunicación**  
+Ciclo 2026-I · Área: Proyecto Ilustrador  
+Autor: Mario Rafael Quiroz Martínez Mg. · d3magindesign
 
 ---
 
-## Descripción general
+## Descripción
 
-Guía visual e interactiva de acceso libre sobre **Inteligencia Artificial, Machine Learning, Procesamiento del Lenguaje Natural (NLP) y Modelos de Lenguaje Grande (LLMs)**, diseñada específicamente para las cuatro carreras del IDC:
+Herramienta interactiva de construcción de brief para la **Hora 4** de la asignatura Proyecto Ilustrador. Guía a equipos de 3 a 4 estudiantes a través de la definición de un proyecto editorial ilustrado dirigido a la infancia, articulando decisiones de audiencia, formato, paleta cromática, iconicidad, personaje y estructura modular dentro del marco normativo de publicidad infantil (ECA, CONAR, Conanda Res. 163).
 
-- Diseño Publicitario
-- Diseño de Modas
-- Diseño de Interiores
-- Comunicación Audiovisual
-
-El recurso está fundamentado en el capítulo de referencia de Garcia Quevedo & Kuri (2026) y complementado con fuentes científicas indexadas en Springer, ACM, arXiv, NBER, PNAS, OECD y BID.
+El archivo es un **único HTML autocontenido** — sin dependencias externas de assets, sin backend, sin instalación. Se abre directamente en el navegador.
 
 ---
 
-## Archivo principal
+## Contexto pedagógico
 
-| Archivo | Descripción |
-|---|---|
-| `IDC_IA_LLM_Infografia_v2.html` | Infografía interactiva completa — autocontenida, sin dependencias externas de archivos |
+| Momento | Actividad | Duración |
+|---------|-----------|----------|
+| Apertura | Análisis del caso Galletas Festival × Kidscorp (Roblox) | 5 min |
+| Construcción | Completar el brief por secciones (Paneles 1–7) | 30 min |
+| Presentación | Exposición grupal con cronómetro de 2 min | 10 min |
 
-> **El archivo es completamente autónomo.** El logo institucional IDC, las fuentes tipográficas y todos los recursos gráficos están embebidos como `base64` o cargados desde CDN. Solo requiere conexión a internet para Chart.js (gráficos) y Google Fonts (tipografía).
-
----
-
-## Estructura de contenidos
-
-El documento se organiza en **9 secciones navegables** con scroll-spy activo:
-
-| # | Sección | Descripción |
-|---|---------|-------------|
-| 1 | **¿Qué es?** | Ecosistema conceptual: IA → ML → Deep Learning → NLP → LLM. Diagrama jerárquico SVG interactivo. |
-| 2 | **Tareas NLP** | 9 tareas del NLP con definición técnica precisa + 4 ejemplos por carrera (36 ejemplos totales). |
-| 3 | **Historia** | Línea de tiempo evolutiva 1950–2026 con contadores animados y estadísticas clave. |
-| 4 | **Funcionamiento** | Tres fases de generación de texto: tokenización, auto-atención y predicción probabilística. Fases SSL y RLHF. |
-| 5 | **Tipos LLM** | Tabla comparativa: Open-Source / Open-Weights / Propietario — con indicadores de acceso. |
-| 6 | **Limitaciones** | 6 limitaciones críticas en acordeón interactivo + autoevaluación con feedback inmediato. |
-| 7 | **Por Carrera** | Tabs navegables con 6 aplicaciones específicas por programa académico (24 casos totales). |
-| 8 | **Gráficos** | 9 visualizaciones comparativas con fuentes científicas indexadas por gráfico. |
-| 9 | **Referencias** | 10 fuentes académicas con hiperenlaces DOI/arXiv directos. |
+La herramienta integra el **caso Galletas Festival × Kidscorp** (Meteorito Ácido, Roblox 2025, Colombia) como disparador analítico previo a la construcción del brief. El caso permite contrastar decisiones de audiencia (13–17 años), nivel de iconicidad Moles (nivel 3–4 del motor 3D de Roblox), paleta cromática, estructura de módulos y límites normativos frente a las decisiones que tomará cada equipo para su audiencia y tema asignados.
 
 ---
 
-## Tareas NLP cubiertas
+## Temas asignados
 
-Cada tarea incluye definición técnica y 4 ejemplos reales por carrera:
+Cada equipo recibe uno de los siguientes temas para su proyecto editorial infantil:
 
-1. Etiquetado Gramatical (POS Tagging)
-2. Reconocimiento de Entidades (NER)
-3. Análisis de Sentimientos
-4. Traducción Automática
-5. Resumen Automático de Textos
-6. Generación de Texto
-7. Procesamiento de Voz — STT / TTS
-8. Modelado de Temas (Topic Modeling)
-9. Moderación de Contenido
+- 🐾 Animales
+- 🔢 Números
+- 🔤 Letras
+- 🔷 Formas geométricas
+- 😊 Emociones
 
 ---
 
-## Gráficos estadísticos con fuentes científicas
+## Estructura del brief (paneles)
 
-| # | Gráfico | Tipo | Fuentes clave |
-|---|---------|------|---------------|
-| 1 | Productividad creativa con/sin IA | Barras agrupadas | Noy & Zhang (2023) *Science* · Brynjolfsson et al. (2023) *NBER* |
-| 2 | Adopción por carrera — 6 dimensiones | Radar | McKinsey (2024) · Adobe Future of Creativity (2023) |
-| 3 | Incidencia de limitaciones LLM | Barras horizontales | Huang et al. (2025) *ACM TOIS* · Gallegos et al. (2024) · Zhao et al. (2024) |
-| 4 | Calidad investigativa vs. integración | Líneas dobles | Bail (2023) *PNAS* · Korinek (2023) *NBER* · Garcia Quevedo & Kuri (2026) |
-| 5 | Distribución del tiempo en proyectos | Barras apiladas | Brynjolfsson et al. (2023) · Dell'Acqua et al. (2023) *HBS* |
-| 6 | Brecha salarial por competencias IA | Barras agrupadas | WEF (2023) · LinkedIn Economic Graph (2024) · OECD (2023) |
-| 7 | Percepción de valor IA — Lima 2026 | Dona | Adobe (2023) · McKinsey (2024) · OECD Employment Outlook (2024) |
-| 8 | Calidad de entregables por experiencia | Líneas dobles | Dell'Acqua et al. (2023) *HBS* · Noy & Zhang (2023) *Science* |
-| 9 | Demanda laboral IA 2022–2026 | Área / región | LinkedIn (2024) · OECD (2023) · BID (2023) |
+### ★ Caso de Referencia — Galletas Festival × Kidscorp
+Panel introductorio con video embebido (YouTube), métricas de campaña, análisis semiótico en 6 dimensiones (audiencia, iconicidad Moles, arquetipo de personaje, módulos, paleta cromática, marco normativo) y 5 preguntas detonantes que conectan el caso con cada decisión del brief.
 
----
+### Panel 1 · Datos del Equipo
+Nombre del equipo, número de grupo, docente, sección/turno, integrantes (uno por línea con código) y concepto creativo inicial en una oración.
 
-## Características técnicas
+### Panel 2 · Audiencia Objetivo
+Selección del rango etario según la segmentación Kidscorp / ECA:
 
-### Tecnologías utilizadas
+| Rango | Etapa | Iconicidad recomendada |
+|-------|-------|----------------------|
+| 0–3 años | Primera etapa | 7–9 |
+| 4–6 años | Preescolares | 5–8 |
+| 7–9 años | Escolares | 3–6 |
+| 11–13 años | Preadolescentes | 1–4 |
 
-| Tecnología | Versión | Uso |
-|---|---|---|
-| HTML5 semántico | — | Estructura accesible con roles ARIA |
-| CSS3 custom properties | — | Paleta institucional IDC, diseño responsive |
-| JavaScript ES6+ | — | Interactividad, animaciones, IntersectionObserver |
-| Chart.js | 4.4.3 | 9 gráficos estadísticos interactivos |
-| IBM Plex Serif | — | Tipografía de encabezados (Google Fonts) |
-| IBM Plex Sans | — | Tipografía de cuerpo (Google Fonts) |
+Incluye campos de contexto de uso (aula / hogar / ambos) y mediación esperada (autónomo / con adulto / con docente), más justificación articulada al marco normativo.
 
-### Paleta de colores institucional IDC
+### Panel 3 · Formato y Orientación
+Orientación (apaisado / vertical / cuadrado), formato base (A4, A5, 20×20, 25×25 o personalizado), tipo de producto (libro ilustrado, abecedario, libro de actividades, digital) y número estimado de páginas.
 
-| Variable | Hex | Uso |
-|---|---|---|
-| `--idc-orange` | `#f3a100` | Acento principal, CTAs, íconos de énfasis |
-| `--idc-blue` | `#0072b9` | Color dominante, navbar, headers, cards |
-| `--idc-gray1` | `#555553` | Texto secundario, bordes |
-| `--idc-gray2` | `#545452` | Fondo de elementos oscuros |
+### Panel 4 · Paleta Cromática
+Hasta 4 color pickers con nombre editable, selección de estrategia cromática (análogos, complementarios, triádica, monocromática, mixta) y justificación desde la psicología del color infantil y restricciones CONAR.
 
-### Accesibilidad (WCAG 2.1 AA)
+### Panel 5 · Nivel de Iconicidad (Moles)
+Grid interactivo de los 10 niveles de la escala de Abraham Moles, con descripción, audiencia sugerida por nivel y campo de justificación obligatorio. Incluye referencia al caso Festival (nivel 3–4 en Roblox 3D) como ancla comparativa.
 
-- **Skip link** al contenido principal
-- Roles `aria-*` en todos los elementos interactivos
-- Navegación por teclado completa: tabs (← →), acordeón (Enter/Space)
-- `aria-live` en el bloque de quiz para lectores de pantalla
-- `aria-label` descriptivo en todos los gráficos
-- Contraste de color mínimo 4.5:1 en texto sobre fondo
-- Diseño responsive funcional en pantalla, tablet y móvil
+| Nivel | Denominación | Audiencia típica |
+|-------|-------------|-----------------|
+| 1 | Fotografía real | 12+ |
+| 2 | Foto retocada | 10+ |
+| 3 | Hiperrealismo | 8+ |
+| 4 | Realismo pintado | 7+ |
+| 5 | Semi-realista | 7–9 |
+| 6 | Estilizado | 5–6 |
+| 7 | Cartoon puro | 4–6 |
+| 8 | Abstracto simbólico | 3–5 |
+| 9 | Icono minimal | 0–4 |
+| 10 | Abstracción total | Arte |
 
-### Componentes interactivos
+### Panel 6 · Personaje Guía
+Tipo (animal / humano / objeto animado / ser fantástico / sin personaje), función narrativa (guía / protagonista / compañero / narrador), nombre, rasgo principal y descripción visual. Incluye callout de restricciones CONAR Art. 37 y Conanda Res. 163.
 
-| Componente | Patrón UX | Descripción |
-|---|---|---|
-| Navbar sticky | Scroll spy | El ítem activo se resalta según la sección visible |
-| Barra de progreso | Feedback de lectura | Muestra % de avance en tiempo real |
-| Contadores animados | Ease-out cubic | Números que animan al entrar en viewport |
-| Timeline | Reveal on scroll | IntersectionObserver con umbral 0.01 |
-| Acordeón | ARIA expanded | Un panel abierto a la vez; cierre automático |
-| Tabs de carreras | ARIA tablist | Navegación por flechas del teclado |
-| Quiz | Feedback inmediato | Correcto/incorrecto con explicación y reset |
-| Gráficos Chart.js | Lazy init | Se inicializan solo al hacer scroll hacia la sección |
-| Logo IDC | Base64 embebido | PNG institucional autocontenido con filtro CSS blanco |
+### Panel 7 · Estructura de Módulos
+Lista editable de módulos (unidades visual-narrativas del libro) con numeración automática, criterio de ordenamiento (temático, complejidad creciente, narrativo, alfabético/numérico) y campo de texto libre con tecla Enter para añadir rápidamente.
+
+### Panel 8 · Presentación
+Vista previa del brief completo, 5 preguntas de validación docente, botón de modo presentación y botón de impresión PDF.
 
 ---
 
-## Uso e implementación
+## Funcionalidades
 
-### Abrir localmente
+### Temporizador dual
+- **30 minutos** — trabajo grupal de construcción del brief
+- **2 minutos** — exposición oral por equipo
+- **5 minutos** — modo adicional
 
-```bash
-# Sin servidor — doble clic en el archivo
-open IDC_IA_LLM_Infografia_v2.html
+Controles de inicio/pausa/reinicio. Alerta visual en rojo al minuto final.
 
-# Con servidor local (Python)
-python3 -m http.server 8080
-# Luego abrir http://localhost:8080/IDC_IA_LLM_Infografia_v2.html
+### Modo Presentación (pantalla completa)
+Muestra el brief resumido en 6 celdas (audiencia, formato, iconicidad, paleta, personaje, módulos) con el ícono y nombre del tema en pantalla completa sobre fondo oscuro. Incluye cronómetro de 2 minutos independiente para la exposición oral.
+
+### Imprimir Brief PDF
+El botón **Imprimir Brief PDF** genera un documento imprimible limpio en formato A4 que incluye:
+- Logo IDC embebido
+- Datos institucionales (equipo, grupo, sección, docente, fecha automática, integrantes, concepto)
+- Las 6 secciones del brief con swatches de color reales
+- Badge de iconicidad con número en naranja
+- Fila de firmas (docente / representante del equipo / evaluación)
+- Pie de página con datos de la asignatura
+
+El resto de la interfaz queda oculto durante la impresión mediante `@media print`.
+
+### Persistencia localStorage
+Todos los campos del formulario (texto, selecciones, colores, módulos) se guardan automáticamente en `localStorage`. Al recargar la página, el equipo retoma exactamente donde dejó.
+
+### Barra de progreso
+Los pasos completados se marcan con ✓ verde. El paso activo se resalta en naranja. Permite navegar libremente entre paneles haciendo clic en cualquier paso.
+
+### Callouts de referencia al caso Festival
+Los paneles de Audiencia (2) e Iconicidad (5) incluyen callouts que anclan el análisis al caso Galletas Festival, facilitando la transferencia entre el análisis del caso y las decisiones propias del equipo.
+
+---
+
+## Preguntas de validación docente
+
+Las siguientes preguntas aparecen en el Panel 8 para orientar la retroalimentación del docente durante las exposiciones:
+
+1. ¿Por qué ese nivel de iconicidad para un niño de esa edad?
+2. ¿Cómo justifican la paleta desde la psicología del color y las normas CONAR?
+3. ¿El personaje podría generar presión psicológica según la Resolución 163 de Conanda?
+4. ¿La estructura de módulos responde al nivel de desarrollo cognitivo de la audiencia?
+5. ¿Cómo se diferencia su propuesta de la publicidad infantil convencional?
+
+---
+
+## Marco normativo integrado
+
+| Instrumento | Contenido relevante |
+|-------------|-------------------|
+| ECA (1990) — Estatuto del Niño y del Adolescente | Define niño hasta 12 años y adolescente hasta 18 |
+| Código de Defensa del Consumidor (1990) | Prohíbe publicidad que explote la inexperiencia infantil |
+| CONAR Art. 37 | Ninguna pieza puede apelar imperativamente al consumo dirigido a niños |
+| Conanda Res. 163 | Tipifica como abusiva la comunicación de marketing que persuada a menores a consumir |
+| Segmentación Kidscorp | Cuatro etapas de relación con marcas (0–3, 4–6, 7–9, 11–13) |
+
+---
+
+## Caso de referencia: Galletas Festival × Kidscorp
+
+**Meteorito Ácido** · Roblox · Colombia · 2025
+
+| Indicador | Valor |
+|-----------|-------|
+| Jugadores únicos | 23.977 |
+| Sesiones totales | 33.326 |
+| Horas de exposición de marca | 3.194+ |
+| Tiempo promedio en concurso | 7 min (+133% vs. fuera de concurso) |
+| Audiencia principal | 56,5% adolescentes 13–17 años |
+| Tráfico por teleports internos | 69,5% |
+
+Zonas del mundo: Snack Zone · Fashion Zone · Game Zone (Caverna Obby + Tiles Game).
+
+Análisis semiótico incluido en la herramienta: audiencia / iconicidad Moles nivel 3–4 / arquetipo de personaje (objeto animado + astronauta guía) / estructura de módulos / paleta triádica ácida / zona gris normativa CONAR–Conanda para 13–17 años.
+
+---
+
+## Especificaciones técnicas
+
+| Característica | Detalle |
+|----------------|---------|
+| Tipo de archivo | HTML5 único autocontenido |
+| Dependencias externas | Google Fonts (Syne, DM Sans, DM Mono) · YouTube embed (Panel ★) |
+| Assets embebidos | Logo IDC en base64 (PNG) |
+| Almacenamiento | `localStorage` — sin cookies, sin servidor |
+| Impresión | `@media print` — documento A4 limpio |
+| Compatibilidad | Chrome 90+ / Firefox 88+ / Edge 90+ / Safari 14+ |
+| Paleta de color | IDC: `#f3a100` · `#0072b9` · `#555553` · `#ffffff` / Navy: `#1B2A4A` |
+| Tipografía | Syne (títulos) · DM Sans (cuerpo) · DM Mono (etiquetas/código) |
+| Responsive | Sí — adaptado a pantallas de 1024 px en adelante |
+
+---
+
+## Uso en aula
+
+1. **Abrir** `brief-grupal-hora4.html` en el navegador del equipo (o compartir desde el proyector del docente).
+2. **Panel ★ — Caso** → ver video, leer métricas, discutir las 5 preguntas detonantes (5 min).
+3. **Seleccionar tema** en la barra lateral (animales / números / letras / formas / emociones).
+4. **Completar paneles 1–7** con el temporizador de 30 min activo.
+5. **Panel 8** → activar Modo Presentación para la exposición de 2 min por equipo.
+6. **Imprimir Brief PDF** para entregar al docente o archivar en el portafolio.
+
+> **Nota:** El brief se guarda automáticamente. Si la sesión se interrumpe, al reabrir el archivo en el mismo navegador los datos estarán disponibles.
+
+---
+
+## Archivos del proyecto
+
+```
+brief-grupal-hora4.html   — herramienta principal (archivo único)
+README.md                 — este documento
 ```
 
-### Requisitos
+---
 
-- Navegador moderno: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
-- Conexión a internet requerida para: Chart.js (CDN jsDelivr) y Google Fonts
-- Sin dependencias de servidor, base de datos ni frameworks externos
+## Créditos y referencias
 
-### Impresión / PDF
-
-El archivo incluye estilos `@media print` que ocultan el navbar y la barra de progreso, y aplican saltos de página apropiados entre secciones. Para exportar como PDF usar la opción de impresión del navegador con destino "Guardar como PDF".
+- **Kidscorp** — *Cómo entender, clasificar y diferenciar: niños y adolescentes en subsegmentos* (2024)
+- **CONAR** — *Código Brasileño de Autorregulación Publicitaria*, Art. 37
+- **Conanda** — *Resolución 163/2014* — tipificación de comunicación abusiva hacia niños
+- **ECA** — *Estatuto del Niño y del Adolescente*, Brasil, 1990
+- **Moles, A.** — *Théorie de l'information et perception esthétique* (1958) — Escala de iconicidad
+- **Kidscorp × Galletas Festival** — Caso *Meteorito Ácido*, Roblox, Colombia, 2025
 
 ---
 
-## Referencias bibliográficas
-
-Las fuentes que fundamentan el contenido y los datos de los gráficos son accesibles mediante los hiperenlaces DOI/arXiv embebidos en el documento. A continuación las referencias principales:
-
-- **Garcia Quevedo, D. & Kuri, J.** (2026). *Overview of AI, ML, NLP and LLMs.* En: *AI for Qualitative Research*. Springer. [doi:10.1007/978-3-032-08872-7_2](https://doi.org/10.1007/978-3-032-08872-7_2)
-- **Vaswani, A. et al.** (2017). *Attention Is All You Need.* NeurIPS. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)
-- **Brown, T. et al.** (2020). *Language Models Are Few-Shot Learners.* NeurIPS. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
-- **Noy, S. & Zhang, W.** (2023). *Experimental Evidence on the Productivity Effects of Generative AI.* *Science*, 381(6654). [doi:10.1126/science.adh2586](https://doi.org/10.1126/science.adh2586)
-- **Dell'Acqua, F. et al.** (2023). *Navigating the Jagged Technological Frontier.* HBS Working Paper 24-013. [doi:10.2139/ssrn.4573321](https://doi.org/10.2139/ssrn.4573321)
-- **Brynjolfsson, E. et al.** (2023). *Generative AI at Work.* NBER Working Paper 31161. [doi:10.3386/w31161](https://doi.org/10.3386/w31161)
-- **Huang, L. et al.** (2025). *A Survey on Hallucination in LLMs.* *ACM TOIS*, 43(2). [doi:10.1145/3703155](https://doi.org/10.1145/3703155)
-- **Gallegos, I.O. et al.** (2024). *Bias and Fairness in LLMs: A Survey.* *Computational Linguistics*, 50(3). [doi:10.1162/coli_a_00524](https://doi.org/10.1162/coli_a_00524)
-- **Ouyang, L. et al.** (2022). *Training LMs to Follow Instructions with Human Feedback (RLHF).* NeurIPS. [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
-- **Patil, A. & Jadon, A.** (2025). *Advancing Reasoning in LLMs.* [arXiv:2502.03671](https://doi.org/10.48550/arXiv.2502.03671)
-- **Bail, C.A.** (2023). *Can Generative AI Improve Social Science?* *PNAS*, 120(44). [doi:10.1073/pnas.2314021120](https://doi.org/10.1073/pnas.2314021120)
-- **McKinsey & Company** (2024). *The State of AI in 2024.* McKinsey Global Institute.
-- **World Economic Forum** (2023). *The Future of Jobs Report 2023.* WEF.
-- **LinkedIn Economic Graph** (2024). *Future of Work Report: AI.* LinkedIn.
-- **OECD** (2023). *Artificial Intelligence and the Labour Market.* OECD iLibrary. [doi:10.1787/g2g9ff1d-en](https://doi.org/10.1787/g2g9ff1d-en)
-- **BID** (2023). *El Futuro del Trabajo en ALC e IA.* Banco Interamericano de Desarrollo.
-
-> Los preprints en arXiv son de acceso libre y gratuito. Los artículos con DOI de Springer, ACM y MIT Press requieren suscripción institucional o pueden consultarse mediante el Portal del MINEDU o solicitud de préstamo interbibliotecario.
-
----
-
-## Créditos y autoría
-
-| Campo | Detalle |
-|---|---|
-| **Institución** | Instituto de Educación Superior Público Diseño y Comunicación — IDC |
-| **Unidad** | Unidad de Investigación |
-| **Responsable** | Mg. Mario Rafael Quiroz Martínez |
-| **Contacto institucional** | mquiroz@idc.edu.pe |
-| **Web institucional** | [www.idc.edu.pe](https://www.idc.edu.pe) |
-| **Año** | 2026 |
-| **Versión del documento** | v2.0 |
-| **Licencia de uso** | Recurso pedagógico de uso libre para fines educativos y de investigación no comercial — IDC 2026 |
-
----
-
-## Historial de versiones
-
-| Versión | Fecha | Cambios principales |
-|---|---|---|
-| v1.0 | 2026 | Versión inicial con paleta d3magindesign, tipografía Syne/DM Sans, 4 gráficos, 7 secciones |
-| v2.0 | 2026 | Migración a paleta IDC (`#f3a100`, `#0072b9`), tipografía IBM Plex Serif/Sans, logo institucional PNG embebido, 9 tareas NLP con 36 ejemplos, 9 gráficos con fuentes científicas indexadas, 10 referencias con DOI/arXiv, 9 secciones navegables, navbar con 9 ítems, footer institucional con columnas de navegación |
-
----
-
-*Infografía elaborada con fines pedagógicos sobre la base de: Garcia Quevedo, D. & Kuri, J. (2026). AI for Qualitative Research. Springer. doi:10.1007/978-3-032-08872-7_2*
-
-*© 2026 IDC Unidad de Investigación — Instituto de Educación Superior Público Diseño y Comunicación, Lima, Perú*
+*IDC · Proyecto Ilustrador · Ciclo 2026-I · d3magindesign · Mario Rafael Quiroz Martínez Mg.*
